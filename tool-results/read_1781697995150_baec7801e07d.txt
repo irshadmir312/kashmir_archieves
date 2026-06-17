@@ -1,0 +1,1721 @@
+     1→<!DOCTYPE html>
+     2→<html lang="en">
+     3→<head>
+     4→<meta charset="UTF-8"/>
+     5→<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+     6→<title>The Kashmir Archives</title>
+     7→<link rel="preconnect" href="https://fonts.googleapis.com"/>
+     8→<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"/>
+     9→<style>
+    10→  /* ─────────────────────────────────────────
+    11→     CSS VARIABLES
+    12→  ───────────────────────────────────────── */
+    13→  :root {
+    14→    --slate:      #3E4D57;
+    15→    --slate-dark: #2A343C;
+    16→    --linen:      #E8E6D9;
+    17→    --linen-dark: #DEDAD0;
+    18→    --white:      #FAFAF8;
+    19→    --ink:        #1A1C1B;
+    20→    --ink-muted:  #5A5C58;
+    21→    --ink-faint:  #9A9C98;
+    22→    --red:        #D93025;
+    23→    --green:      #2D5A3D;
+    24→    --green-l:    #4A7A5A;
+    25→    --border:     #D0CEC4;
+    26→    --sans:       'DM Sans', system-ui, sans-serif;
+    27→  }
+    28→
+    29→  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    30→  html { scroll-behavior: smooth; }
+    31→
+    32→  /*
+    33→    ── PARALLAX BACKGROUND SETUP ──────────────────────────────────
+    34→    One fixed background image covers the entire page.
+    35→    Each section sits on top as a semi-transparent layer.
+    36→    This creates a smooth cinematic scroll — no jarring image cuts.
+    37→
+    38→    HOW TO SET YOUR BACKGROUND:
+    39→    Replace 'page-bg.jpg' with your chosen image filename.
+    40→    Save the image in the same folder as this HTML file.
+    41→    ──────────────────────────────────────────────────────────────
+    42→  */
+    43→  body {
+    44→    font-family: var(--sans);
+    45→    color: var(--ink);
+    46→    font-size: 16px;
+    47→    line-height: 1.7;
+    48→    background: var(--linen);
+    49→  }
+    50→
+    51→  /* ─────────────────────────────────────────
+    52→     NAVIGATION
+    53→  ───────────────────────────────────────── */
+    54→  nav {
+    55→    position: fixed;
+    56→    top: 0;
+    57→    left: 0;
+    58→    right: 0;
+    59→    z-index: 200;
+    60→    background: transparent;
+    61→    display: flex;
+    62→    align-items: center;
+    63→    justify-content: space-between;
+    64→    padding: 0 40px;
+    65→    height: 64px;
+    66→    border-bottom: none;
+    67→    transition: background 0.35s ease,
+    68→                transform 0.35s ease,
+    69→                box-shadow 0.35s ease;
+    70→  }
+    71→  .nav-scrolled {
+    72→    background: var(--slate-dark) !important;
+    73→    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    74→  }
+    75→  .nav-hidden {
+    76→    transform: translateY(-100%);
+    77→  }
+    78→
+    79→  /*
+    80→    ── LOGO SETUP ───────────────────────────────────────────────
+    81→    Currently showing CSS text placeholder.
+    82→    When logo.png is ready:
+    83→    1. Save logo file as logo.png in the same folder as this HTML
+    84→    2. Replace the entire .nav-logo div contents with:
+    85→       <img src="./logo.png" alt="The Kashmir Archives" style="height:38px;">
+    86→    ────────────────────────────────────────────────────────────
+    87→  */
+    88→  .nav-logo {
+    89→    display: flex;
+    90→    align-items: center;
+    91→    gap: 10px;
+    92→    text-decoration: none;
+    93→    cursor: pointer;
+    94→  }
+    95→  .logo-mark {
+    96→    display: flex;
+    97→    flex-direction: column;
+    98→    line-height: 1.15;
+    99→    letter-spacing: 0.04em;
+   100→    font-family: var(--sans);
+   101→    font-weight: 700;
+   102→    font-size: 15px;
+   103→    color: rgba(255,255,255,0.9);
+   104→  }
+   105→  .logo-diamond-row {
+   106→    display: flex;
+   107→    align-items: center;
+   108→    gap: 3px;
+   109→  }
+   110→  .logo-diamond {
+   111→    width: 10px;
+   112→    height: 10px;
+   113→    background: var(--red);
+   114→    transform: rotate(45deg);
+   115→    display: inline-block;
+   116→    border-radius: 1px;
+   117→    flex-shrink: 0;
+   118→  }
+   119→
+   120→  /* Nav links — bold, white, no underline */
+   121→  .nav-links {
+   122→    display: flex;
+   123→    gap: 0;
+   124→  }
+   125→  .nav-links a {
+   126→    font-size: 14px;
+   127→    font-weight: 700;
+   128→    letter-spacing: 0.07em;
+   129→    text-transform: uppercase;
+   130→    color: rgba(255,255,255,1);
+   131→    text-decoration: none;
+   132→    padding: 0 14px;
+   133→    height: 64px;
+   134→    display: flex;
+   135→    align-items: center;
+   136→    /* REMOVED: border-bottom active underline per client request */
+   137→    transition: color 0.2s;
+   138→  }
+   139→  .nav-links a:hover { color: rgba(232,230,217,0.75); }
+   140→  .nav-links a.active { color: #fff; }
+   141→
+   142→  .nav-right { display: flex; align-items: center; gap: 14px; }
+   143→
+   144→  /* Donate button — beige background, black text */
+   145→  .nav-donate {
+   146→    font-size: 11px;
+   147→    font-weight: 700;
+   148→    letter-spacing: 0.09em;
+   149→    text-transform: uppercase;
+   150→    background: rgba(232,230,217,0.9);
+   151→    color: var(--ink);
+   152→    padding: 9px 20px;
+   153→    border-radius: 4px;
+   154→    text-decoration: none;
+   155→    transition: background 0.2s, color 0.2s;
+   156→  }
+   157→  .nav-donate:hover { background: var(--linen-dark); }
+   158→
+   159→  /* ─────────────────────────────────────────
+   160→     PAGE TOGGLE
+   161→  ───────────────────────────────────────── */
+   162→  .page { display: none; }
+   163→  .page.active { display: block; }
+   164→
+   165→  /* ═══════════════════════════════════════════
+   166→     HERO SECTION — SLIDESHOW
+   167→  ═══════════════════════════════════════════ */
+   168→  .hero {
+   169→    /*
+   170→      ── HERO IMAGES ──────────────────────────────────────────────
+   171→      The hero uses its OWN fixed background separate from the page.
+   172→      The 5 slide images are swapped via JavaScript below.
+   173→      Save your 5 hero images as:
+   174→        hero1.jpg, hero2.jpg, hero3.jpg, hero4.jpg, hero5.jpg
+   175→      in the same folder as this HTML file.
+   176→      ──────────────────────────────────────────────────────────────
+   177→    */
+   178→    min-height: 100vh; /* INCREASED: full viewport height */
+   179→    display: flex;
+   180→    flex-direction: column;
+   181→    justify-content: flex-end;
+   182→    padding: 80px 40px 72px;
+   183→    position: relative;
+   184→    overflow: hidden;
+   185→    background: none;
+   186→    background-color: #1A1C1B;
+   187→    isolation: isolate;
+   188→    margin: 0;
+   189→  }
+   190→
+   191→  /* Two image layers for crossfade — sit behind everything */
+   192→  .hero-img-layer {
+   193→    position: absolute;
+   194→    inset: 0;
+   195→    background-size: cover;
+   196→    background-position: center center;
+   197→    transition: opacity 0.8s ease;
+   198→    z-index: 0;
+   199→  }
+   200→  .hero-img-layer.fade-out { opacity: 0; }
+   201→  .hero-img-layer.fade-in  { opacity: 1; }
+   202→
+   203→  /* Dark gradient overlay — text stays readable on any photo */
+   204→  .hero::after {
+   205→    content: '';
+   206→    position: absolute;
+   207→    inset: 0;
+   208→    background: linear-gradient(
+   209→      180deg,
+   210→      rgba(20, 16, 14, 0.15)  0%,
+   211→      rgba(20, 16, 14, 0.50) 50%,
+   212→      rgba(20, 16, 14, 0.85) 85%,
+   213→      rgba(15, 18, 16, 0.55) 100%
+   214→    );
+   215→    pointer-events: none;
+   216→    z-index: 2;
+   217→  }
+   218→
+   219→  .hero-inner {
+   220→    position: relative;
+   221→    z-index: 3;
+   222→    max-width: 700px;
+   223→  }
+   224→
+   225→  /* Hero headline — bold, large */
+   226→  .hero-title {
+   227→    font-family: var(--sans);
+   228→    font-size: clamp(40px, 5.5vw, 72px);
+   229→    font-weight: 700;
+   230→    color: #F0EDE4;
+   231→    line-height: 1.08;
+   232→    margin-bottom: 18px;
+   233→    letter-spacing: -0.01em;
+   234→  }
+   235→
+   236→  /* Hero tagline */
+   237→  .hero-subtitle {
+   238→    font-size: 17px;
+   239→    font-weight: 300;
+   240→    color: rgba(240,237,228,0.7);
+   241→    max-width: 520px;
+   242→    line-height: 1.75;
+   243→    margin-bottom: 48px;
+   244→  }
+   245→
+   246→  /* ── HERO SLIDESHOW DOTS + ARROWS ────────────────────────── */
+   247→  .hero-controls {
+   248→    display: flex;
+   249→    align-items: center;
+   250→    gap: 20px;
+   251→  }
+   252→
+   253→  .hero-dots {
+   254→    display: flex;
+   255→    gap: 10px;
+   256→    align-items: center;
+   257→  }
+   258→  .hero-dot {
+   259→    width: 8px;
+   260→    height: 8px;
+   261→    border-radius: 50%;
+   262→    background: rgba(255,255,255,0.35);
+   263→    cursor: pointer;
+   264→    transition: background 0.2s, transform 0.2s;
+   265→  }
+   266→  .hero-dot.active {
+   267→    background: #fff;
+   268→    transform: scale(1.25);
+   269→  }
+   270→
+   271→  /* Slide number indicator top-right */
+   272→  .hero-counter {
+   273→    position: absolute;
+   274→    top: 32px;
+   275→    right: 40px;
+   276→    z-index: 3;
+   277→    font-size: 12px;
+   278→    font-weight: 500;
+   279→    letter-spacing: 0.15em;
+   280→    color: rgba(255,255,255,0.45);
+   281→  }
+   282→
+   283→  /* ═══════════════════════════════════════════
+   284→     BOOKS SECTION
+   285→  ═══════════════════════════════════════════ */
+   286→  .home-section {
+   287→    padding: 72px 40px;
+   288→    background: var(--linen); /* solid — opaque layer over parallax */
+   289→  }
+   290→  .home-section + .home-section { border-top: 1px solid var(--border); }
+   291→
+   292→  .section-eyebrow {
+   293→    font-size: 10.5px;
+   294→    font-weight: 600;
+   295→    letter-spacing: 0.2em;
+   296→    text-transform: uppercase;
+   297→    color: var(--green);
+   298→    margin-bottom: 10px;
+   299→  }
+   300→
+   301→  /* Section heading — centred, larger */
+   302→  .section-heading {
+   303→    font-family: var(--sans);
+   304→    font-size: 34px;
+   305→    font-weight: 700;
+   306→    color: var(--ink);
+   307→    margin-bottom: 6px;
+   308→    letter-spacing: -0.01em;
+   309→    text-align: center;
+   310→  }
+   311→
+   312→  .section-subhead {
+   313→    font-size: 14px;
+   314→    color: var(--ink-muted);
+   315→    margin-bottom: 36px;
+   316→    max-width: 520px;
+   317→    text-align: center;
+   318→    margin-left: auto;
+   319→    margin-right: auto;
+   320→  }
+   321→
+   322→  /* ── BOOK SLIDER ──────────────────────────────────────────── */
+   323→  /*
+   324→    ── BOOKS BACKGROUND IMAGE ───────────────────────────────────
+   325→    Client requested a background image for the books section.
+   326→    Save your image as books-bg.jpg in the same folder.
+   327→    Then uncomment the background lines in .books-section below.
+   328→    Colors of text/buttons may need adjusting to contrast with image.
+   329→    ──────────────────────────────────────────────────────────────
+   330→  */
+   331→  .hero-to-books-fade {
+   332→    height: 100px;
+   333→    background: linear-gradient(
+   334→      to bottom,
+   335→      rgba(20, 16, 14, 0.85) 0%,
+   336→      var(--linen) 100%
+   337→    );
+   338→    margin: 0;
+   339→    padding: 0;
+   340→  }
+   341→
+   342→  .books-section {
+   343→    padding: 72px 40px;
+   344→    background: var(--linen);
+   345→  }
+   346→  /* Books section text — dark on linen */
+   347→  .books-section .section-eyebrow { color: var(--green); }
+   348→  .books-section .section-heading { color: var(--ink); }
+   349→  .books-section .view-all-box { color: var(--ink); border-color: var(--ink); }
+   350→  .books-section .view-all-box:hover { background: var(--ink); color: var(--linen); }
+   351→  .books-section .slider-btn { background: var(--ink); color: #fff; border: none; }
+   352→  .books-section .slider-btn:hover { background: var(--green); }
+   353→  .books-section .dot { background: var(--border); }
+   354→  .books-section .dot.active { background: var(--green); }
+   355→
+   356→  .slider-wrapper { position: relative; }
+   357→  .slider-track-outer { overflow: hidden; }
+   358→  .slider-track {
+   359→    display: flex;
+   360→    gap: 20px;
+   361→    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   362→  }
+   363→
+   364→  .book-card-slide {
+   365→    flex: 0 0 calc(25% - 15px);
+   366→    min-width: 0;
+   367→    background: var(--white);
+   368→    border: 1px solid var(--border);
+   369→    border-radius: 8px;
+   370→    overflow: hidden;
+   371→    cursor: pointer;
+   372→    transform: translateY(0) scale(1);
+   373→    will-change: transform;
+   374→    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+   375→    display: flex;
+   376→    flex-direction: column;
+   377→  }
+   378→
+   379→  .book-card-slide:hover {
+   380→    border-color: var(--green);
+   381→    transform: translateY(-8px) scale(1.01);
+   382→    box-shadow: 0 20px 48px rgba(45,90,61,0.22), 0 4px 12px rgba(45,90,61,0.10);
+   383→  }
+   384→
+   385→  .book-cover {
+   386→    width: 100%;
+   387→    aspect-ratio: 3/4;
+   388→    overflow: hidden;
+   389→    background: var(--linen-dark);
+   390→    flex-shrink: 0;
+   391→    border-radius: 8px 8px 0 0;
+   392→  }
+   393→  .book-cover img {
+   394→    width: 100%;
+   395→    height: 100%;
+   396→    object-fit: cover;
+   397→    object-position: center top;
+   398→    display: block;
+   399→    transition: transform 0.45s ease;
+   400→  }
+   401→  .book-card-slide:hover .book-cover img { transform: scale(1.06); }
+   402→
+   403→  .cover-placeholder {
+   404→    width: 100%;
+   405→    height: 100%;
+   406→    background: var(--slate);
+   407→    display: flex;
+   408→    flex-direction: column;
+   409→    align-items: center;
+   410→    justify-content: center;
+   411→    padding: 20px;
+   412→    text-align: center;
+   413→    transition: background 0.25s;
+   414→  }
+   415→  .book-card-slide:hover .cover-placeholder { background: var(--green); }
+   416→  .cover-placeholder span {
+   417→    font-size: 11px;
+   418→    font-weight: 500;
+   419→    letter-spacing: 0.06em;
+   420→    text-transform: uppercase;
+   421→    color: rgba(232,230,217,0.8);
+   422→    line-height: 1.5;
+   423→  }
+   424→
+   425→  .book-card-body {
+   426→    padding: 14px 16px 18px;
+   427→    display: flex;
+   428→    flex-direction: column;
+   429→    gap: 4px;
+   430→    flex: 1;
+   431→    min-height: 80px;
+   432→  }
+   433→  .book-card-title {
+   434→    font-size: 13px;
+   435→    font-weight: 600;
+   436→    color: var(--ink);
+   437→    line-height: 1.4;
+   438→    display: -webkit-box;
+   439→    -webkit-line-clamp: 3;
+   440→    -webkit-box-orient: vertical;
+   441→    line-clamp: 3;
+   442→    overflow: hidden;
+   443→  }
+   444→  .book-card-author {
+   445→    font-size: 12px;
+   446→    color: var(--ink-muted);
+   447→    margin-top: auto;
+   448→  }
+   449→
+   450→  /* SLIDER ARROWS — redesigned per client */
+   451→  .slider-btn {
+   452→    position: absolute;
+   453→    top: 50%;
+   454→    transform: translateY(-50%);
+   455→    z-index: 10;
+   456→    width: 46px;
+   457→    height: 46px;
+   458→    background: var(--ink);
+   459→    border: none;
+   460→    cursor: pointer;
+   461→    display: flex;
+   462→    align-items: center;
+   463→    justify-content: center;
+   464→    color: #fff;
+   465→    transition: background 0.2s;
+   466→    border-radius: 50%; /* CIRCULAR arrows per client change */
+   467→  }
+   468→  .slider-btn:hover { background: var(--green); }
+   469→  .slider-btn svg { width: 18px; height: 18px; }
+   470→  .slider-btn.prev { left: -23px; }
+   471→  .slider-btn.next { right: -23px; }
+   472→
+   473→  .slider-dots { display: flex; gap: 8px; justify-content: center; margin-top: 24px; }
+   474→  .dot {
+   475→    width: 7px;
+   476→    height: 7px;
+   477→    border-radius: 50%;
+   478→    background: var(--border);
+   479→    cursor: pointer;
+   480→    transition: background 0.2s;
+   481→  }
+   482→  .dot.active { background: var(--green); }
+   483→
+   484→  .view-all-box {
+   485→    display: inline-flex;
+   486→    align-items: center;
+   487→    gap: 8px;
+   488→    font-size: 11.5px;
+   489→    font-weight: 700;
+   490→    letter-spacing: 0.1em;
+   491→    text-transform: uppercase;
+   492→    background: transparent;
+   493→    color: var(--ink);
+   494→    border: 2px solid var(--ink);
+   495→    padding: 13px 32px;
+   496→    border-radius: 4px;
+   497→    cursor: pointer;
+   498→    transition: all 0.2s ease;
+   499→    margin-top: 28px;
+   500→    text-decoration: none;
+   501→  }
+   502→  .view-all-box:hover { background: var(--ink); color: var(--linen); }
+   503→  .centered-action { display: flex; justify-content: center; }
+   504→
+   505→  /* ═══════════════════════════════════════════
+   506→     VIDEO SECTION
+   507→  ═══════════════════════════════════════════ */
+   508→  .video-section {
+   509→    padding: 72px 40px;
+   510→    background: var(--slate-dark);
+   511→  }
+   512→
+   513→  /* "Videos" heading — centred, larger */
+   514→  .video-section-heading {
+   515→    font-family: var(--sans);
+   516→    font-size: 34px;
+   517→    font-weight: 700;
+   518→    color: #F0EDE4;
+   519→    text-align: center;
+   520→    margin-bottom: 40px;
+   521→    letter-spacing: -0.01em;
+   522→  }
+   523→
+   524→  .video-grid {
+   525→    display: grid;
+   526→    grid-template-columns: repeat(3, 1fr);
+   527→    gap: 20px;
+   528→    margin-bottom: 36px;
+   529→  }
+   530→
+   531→  .video-card {
+   532→    background: var(--white);
+   533→    border: 1px solid var(--border);
+   534→    border-radius: 8px;
+   535→    overflow: hidden;
+   536→    cursor: pointer;
+   537→    transform: translateY(0) scale(1);
+   538→    will-change: transform;
+   539→    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+   540→  }
+   541→
+   542→  .video-card:hover {
+   543→    border-color: var(--slate);
+   544→    transform: translateY(-8px) scale(1.01);
+   545→    box-shadow: 0 20px 48px rgba(42,52,60,0.28), 0 4px 12px rgba(42,52,60,0.14);
+   546→  }
+   547→
+   548→  .video-thumb {
+   549→    width: 100%;
+   550→    aspect-ratio: 16/9;
+   551→    background: var(--slate-dark);
+   552→    border-radius: 8px 8px 0 0;
+   553→    display: flex;
+   554→    align-items: center;
+   555→    justify-content: center;
+   556→    position: relative;
+   557→    overflow: hidden;
+   558→  }
+   559→
+   560→  /* Dark overlay appears on hover */
+   561→  .video-thumb::after {
+   562→    content: '';
+   563→    position: absolute;
+   564→    inset: 0;
+   565→    background: rgba(42,52,60,0);
+   566→    transition: background 0.25s;
+   567→  }
+   568→  .video-card:hover .video-thumb::after { background: rgba(42,52,60,0.3); }
+   569→
+   570→  .play-icon {
+   571→    width: 48px;
+   572→    height: 48px;
+   573→    border-radius: 50%;
+   574→    background: rgba(255,255,255,0.18);
+   575→    border: 1.5px solid rgba(255,255,255,0.4);
+   576→    display: flex;
+   577→    align-items: center;
+   578→    justify-content: center;
+   579→    position: relative;
+   580→    z-index: 1;
+   581→    transition: background 0.25s, transform 0.25s;
+   582→  }
+   583→  .video-card:hover .play-icon { background: rgba(255,255,255,0.3); transform: scale(1.08); }
+   584→  .play-icon::after {
+   585→    content: '';
+   586→    border-left: 15px solid rgba(255,255,255,0.9);
+   587→    border-top: 9px solid transparent;
+   588→    border-bottom: 9px solid transparent;
+   589→    margin-left: 4px;
+   590→  }
+   591→
+   592→  .video-source {
+   593→    position: absolute;
+   594→    top: 10px;
+   595→    left: 10px;
+   596→    font-size: 9px;
+   597→    font-weight: 700;
+   598→    letter-spacing: 0.1em;
+   599→    text-transform: uppercase;
+   600→    background: rgba(0,0,0,0.6);
+   601→    color: rgba(255,255,255,0.9);
+   602→    padding: 4px 9px;
+   603→  }
+   604→
+   605→  .video-body { padding: 16px 18px 18px; }
+   606→  .video-title {
+   607→    font-size: 14px;
+   608→    font-weight: 600;
+   609→    color: #000;
+   610→    line-height: 1.45;
+   611→    margin-bottom: 6px;
+   612→  }
+   613→
+   614→  .video-meta {
+   615→    font-size: 12px;
+   616→    color: #000;
+   617→    font-weight: 500;
+   618→  }
+   619→
+   620→  /* Explore all videos button */
+   621→  .video-cta { display: flex; justify-content: center; }
+   622→  .btn-explore-videos {
+   623→    font-size: 12px;
+   624→    font-weight: 700;
+   625→    letter-spacing: 0.1em;
+   626→    text-transform: uppercase;
+   627→    color: var(--ink);
+   628→    background: var(--linen);
+   629→    border: 2px solid var(--linen);
+   630→    padding: 13px 28px;
+   631→    border-radius: 4px;
+   632→    cursor: pointer;
+   633→    transition: all 0.2s;
+   634→    text-decoration: none;
+   635→    display: inline-flex;
+   636→    align-items: center;
+   637→    gap: 8px;
+   638→  }
+   639→  .btn-explore-videos:hover { background: transparent; color: var(--linen); border-color: var(--linen); }
+   640→
+   641→  /* ═══════════════════════════════════════════
+   642→     MISSION SECTION
+   643→  ═══════════════════════════════════════════ */
+   644→  .mission-band {
+   645→    background: var(--linen);
+   646→    padding: 72px 40px;
+   647→    display: grid;
+   648→    grid-template-columns: 1fr 1.5fr;
+   649→    gap: 80px;
+   650→    align-items: start;
+   651→  }
+   652→
+   653→  .mission-tag {
+   654→    font-size: 32px;
+   655→    font-weight: 700;
+   656→    color: #000;
+   657→    text-align: center;
+   658→    display: block;
+   659→    margin-bottom: 24px;
+   660→    letter-spacing: -0.01em;
+   661→    text-transform: uppercase;
+   662→  }
+   663→
+   664→  .mission-left h2 {
+   665→    font-size: 22px;
+   666→    font-weight: 400;
+   667→    color: #000;
+   668→    line-height: 1.4;
+   669→    font-style: italic;
+   670→  }
+   671→  .mission-body {
+   672→    font-size: 14px;
+   673→    font-weight: 300;
+   674→    color: #000;
+   675→    line-height: 1.85;
+   676→  }
+   677→  .mission-body p + p { margin-top: 16px; }
+   678→
+   679→  /* ═══════════════════════════════════════════
+   680→     ABOUT SECTION
+   681→  ═══════════════════════════════════════════ */
+   682→  .about-section {
+   683→    background: rgba(45, 90, 61, 0.97);
+   684→    padding: 56px 40px;
+   685→    display: flex;
+   686→    align-items: center;
+   687→    justify-content: space-between;
+   688→    gap: 40px;
+   689→    flex-wrap: wrap;
+   690→  }
+   691→
+   692→  /* "ABOUT US" — larger per client */
+   693→  .about-section h2 {
+   694→    font-size: 28px;
+   695→    font-weight: 700;
+   696→    color: #fff;
+   697→    letter-spacing: 0.06em;
+   698→    text-transform: uppercase;
+   699→    flex-shrink: 0;
+   700→  }
+   701→  .about-section p {
+   702→    font-size: 14px;
+   703→    font-weight: 300;
+   704→    color: #fff;
+   705→    max-width: 560px;
+   706→    line-height: 1.75;
+   707→  }
+   708→
+   709→  /* ═══════════════════════════════════════════
+   710→     DISCLAIMER — shared, used in multiple places
+   711→  ═══════════════════════════════════════════ */
+   712→  .disclaimer {
+   713→    background: rgba(26, 28, 27, 0.99);
+   714→    padding: 20px 40px;
+   715→    display: flex;
+   716→    align-items: flex-start;
+   717→    gap: 14px;
+   718→  }
+   719→  .disclaimer-label {
+   720→    font-size: 9.5px;
+   721→    font-weight: 700;
+   722→    letter-spacing: 0.15em;
+   723→    text-transform: uppercase;
+   724→    color: #fff;
+   725→    white-space: nowrap;
+   726→    padding-top: 3px;
+   727→  }
+   728→  .disclaimer p {
+   729→    font-size: 12px;
+   730→    color: #fff;
+   731→    line-height: 1.65;
+   732→  }
+   733→
+   734→  /* ═══════════════════════════════════════════
+   735→     FOOTER
+   736→  ═══════════════════════════════════════════ */
+   737→  footer {
+   738→    background: rgba(42, 52, 60, 0.99);
+   739→    padding: 56px 40px 32px;
+   740→  }
+   741→
+   742→  /*
+   743→    ── FOOTER LAYOUT ─────────────────────────────────────────────
+   744→    "About Us" column removed per client request.
+   745→    Now 3 columns: Archive links | Information | Donate
+   746→    ──────────────────────────────────────────────────────────────
+   747→  */
+   748→  .footer-grid {
+   749→    display: grid;
+   750→    grid-template-columns: 1fr 1fr 1.4fr;
+   751→    gap: 40px;
+   752→    margin-bottom: 48px;
+   753→  }
+   754→
+   755→  .footer-col h4 {
+   756→    font-size: 10.5px;
+   757→    font-weight: 700;
+   758→    color: #fff;
+   759→    letter-spacing: 0.14em;
+   760→    text-transform: uppercase;
+   761→    color: #fff;
+   762→    margin-bottom: 18px;
+   763→  }
+   764→  .footer-col a, .footer-col p {
+   765→    font-size: 12.5px;
+   766→    font-weight: 300;
+   767→    color: #fff;
+   768→    text-decoration: none;
+   769→    display: block;
+   770→    width: fit-content;
+   771→    margin-bottom: 9px;
+   772→    line-height: 1.6;
+   773→    transition: opacity 0.2s;
+   774→  }
+   775→  .footer-col a:hover { opacity: 0.7; }
+   776→
+   777→  .donate-methods { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+   778→  .donate-pill {
+   779→    font-size: 10px;
+   780→    font-weight: 600;
+   781→    letter-spacing: 0.06em;
+   782→    text-transform: uppercase;
+   783→    padding: 5px 13px;
+   784→    border: 1px solid rgba(232,230,217,0.2);
+   785→    border-radius: 4px;
+   786→    color: rgba(232,230,217,0.55);
+   787→    transition: all 0.2s;
+   788→    cursor: pointer;
+   789→    background: none;
+   790→  }
+   791→  .donate-pill:hover { border-color: rgba(232,230,217,0.55); color: rgba(232,230,217,0.9); }
+   792→
+   793→  .social-links { display: flex; flex-direction: column; gap: 0; }
+   794→  .social-btn {
+   795→    font-size: 12.5px;
+   796→    font-weight: 300;
+   797→    color: #fff;
+   798→    text-decoration: none;
+   799→    display: block;
+   800→    width: fit-content;
+   801→    margin-bottom: 9px;
+   802→    line-height: 1.6;
+   803→    transition: opacity 0.2s;
+   804→  }
+   805→  .social-btn:hover { opacity: 0.7; }
+   806→
+   807→  /* ─────────────────────────────────────────
+   808→     BOOKS PAGE (inner page)
+   809→  ───────────────────────────────────────── */
+   810→  .page-header {
+   811→    background: var(--slate-dark);
+   812→    padding: 56px 40px 44px;
+   813→    border-bottom: 2px solid var(--red);
+   814→  }
+   815→  .page-header-eyebrow {
+   816→    font-size: 10.5px;
+   817→    font-weight: 600;
+   818→    letter-spacing: 0.2em;
+   819→    text-transform: uppercase;
+   820→    color: rgba(232,230,217,0.45);
+   821→    margin-bottom: 10px;
+   822→  }
+   823→  .page-header h1 {
+   824→    font-family: var(--sans);
+   825→    font-size: 48px;
+   826→    font-weight: 700;
+   827→    color: #F0EDE4;
+   828→    line-height: 1.05;
+   829→    margin-bottom: 10px;
+   830→  }
+   831→  .page-header p { font-size: 14px; font-weight: 300; color: rgba(240,237,228,0.5); }
+   832→
+   833→  .toolbar {
+   834→    background: var(--white);
+   835→    border-bottom: 1px solid var(--border);
+   836→    padding: 14px 40px;
+   837→    display: flex;
+   838→    gap: 12px;
+   839→    align-items: center;
+   840→    flex-wrap: wrap;
+   841→    position: sticky;
+   842→    top: 64px;
+   843→    z-index: 90;
+   844→  }
+   845→  .search-box { flex: 1; min-width: 200px; position: relative; }
+   846→  .search-box input {
+   847→    width: 100%;
+   848→    padding: 10px 16px 10px 40px;
+   849→    font-size: 13px;
+   850→    font-family: var(--sans);
+   851→    border: 1px solid var(--border);
+   852→    background: var(--linen);
+   853→    color: var(--ink);
+   854→    outline: none;
+   855→    transition: border-color 0.2s;
+   856→  }
+   857→  .search-box input:focus { border-color: var(--slate); }
+   858→  .search-box input::placeholder { color: var(--ink-faint); }
+   859→  .search-icon {
+   860→    position: absolute;
+   861→    left: 12px;
+   862→    top: 50%;
+   863→    transform: translateY(-50%);
+   864→    width: 16px;
+   865→    height: 16px;
+   866→    opacity: 0.35;
+   867→    pointer-events: none;
+   868→  }
+   869→  .filter-select {
+   870→    padding: 10px 14px;
+   871→    font-size: 12px;
+   872→    font-family: var(--sans);
+   873→    font-weight: 500;
+   874→    border: 1px solid var(--border);
+   875→    background: var(--linen);
+   876→    color: var(--ink-muted);
+   877→    cursor: pointer;
+   878→    outline: none;
+   879→  }
+   880→  .count-strip {
+   881→    background: var(--linen-dark);
+   882→    border-bottom: 1px solid var(--border);
+   883→    padding: 9px 40px;
+   884→    font-size: 11.5px;
+   885→    color: var(--ink-muted);
+   886→  }
+   887→  .count-strip b { color: var(--ink); }
+   888→
+   889→  .books-page-content { padding: 32px 40px 72px; background: var(--linen); }
+   890→  .books-list { display: flex; flex-direction: column; }
+   891→  .book-list-row {
+   892→    display: flex;
+   893→    align-items: center;
+   894→    gap: 16px;
+   895→    padding: 14px 0;
+   896→    border-bottom: 1px solid var(--border);
+   897→    transition: background 0.15s;
+   898→  }
+   899→  .book-list-row:hover {
+   900→    background: var(--linen-dark);
+   901→    margin: 0 -40px;
+   902→    padding-left: 40px;
+   903→    padding-right: 40px;
+   904→  }
+   905→  .bl-num {
+   906→    font-size: 13px;
+   907→    font-weight: 600;
+   908→    color: var(--ink-faint);
+   909→    min-width: 38px;
+   910→    font-variant-numeric: tabular-nums;
+   911→  }
+   912→  .bl-info { flex: 1; min-width: 0; }
+   913→  .bl-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+   914→  .bl-author { font-size: 12px; color: var(--ink-muted); }
+   915→  .bl-tag {
+   916→    font-size: 9.5px;
+   917→    font-weight: 600;
+   918→    letter-spacing: 0.08em;
+   919→    text-transform: uppercase;
+   920→    padding: 3px 9px;
+   921→    white-space: nowrap;
+   922→  }
+   923→  .bl-year { font-size: 12px; color: var(--ink-faint); min-width: 36px; text-align: right; }
+   924→  .bl-lang { font-size: 11px; color: var(--ink-faint); min-width: 56px; text-align: right; }
+   925→  .read-btn {
+   926→    font-size: 10px;
+   927→    font-weight: 600;
+   928→    letter-spacing: 0.1em;
+   929→    text-transform: uppercase;
+   930→    padding: 7px 16px;
+   931→    border: 1px solid var(--border);
+   932→    border-radius: 4px;
+   933→    color: var(--ink-muted);
+   934→    background: transparent;
+   935→    cursor: pointer;
+   936→    transition: all 0.18s;
+   937→    white-space: nowrap;
+   938→  }
+   939→  .read-btn:hover { background: var(--slate-dark); border-color: var(--slate-dark); color: #fff; }
+   940→
+   941→  .tag-history { background: #E8F0EB; color: #2D5A3D; }
+   942→  .tag-politics { background: #EEF0F8; color: #3B4A8C; }
+   943→  .tag-rights   { background: #FFF0E8; color: #8B4A14; }
+   944→  .tag-culture  { background: #F5EDD8; color: #8B6914; }
+   945→  .tag-memoir   { background: #F5EEF8; color: #6B3A8C; }
+   946→
+   947→  .pagination {
+   948→    display: flex;
+   949→    align-items: center;
+   950→    justify-content: center;
+   951→    gap: 6px;
+   952→    margin-top: 40px;
+   953→  }
+   954→  .pg {
+   955→    min-width: 36px;
+   956→    height: 36px;
+   957→    padding: 0 8px;
+   958→    display: flex;
+   959→    align-items: center;
+   960→    justify-content: center;
+   961→    font-size: 12px;
+   962→    font-weight: 500;
+   963→    border: 1px solid var(--border);
+   964→    border-radius: 4px;
+   965→    color: var(--ink-muted);
+   966→    cursor: pointer;
+   967→    background: var(--white);
+   968→    transition: all 0.15s;
+   969→  }
+   970→  .pg:hover { border-color: var(--slate); color: var(--slate); }
+   971→  .pg.active { background: var(--slate-dark); border-color: var(--slate-dark); color: #fff; }
+   972→
+   973→  /* ─────────────────────────────────────────
+   974→     RESPONSIVE
+   975→  ───────────────────────────────────────── */
+   976→  @media (max-width: 900px) {
+   977→    nav { padding: 0 20px; }
+   978→    .nav-links a { padding: 0 9px; font-size: 11px; }
+   979→    .hero, .books-section, .video-section, .mission-band, .about-section { padding-left: 20px; padding-right: 20px; }
+   980→    .mission-band { grid-template-columns: 1fr; gap: 32px; }
+   981→    .video-grid { grid-template-columns: 1fr 1fr; }
+   982→    .book-card-slide { flex: 0 0 calc(50% - 10px); }
+   983→    .footer-grid { grid-template-columns: 1fr 1fr; }
+   984→    .books-page-content { padding-left: 20px; padding-right: 20px; }
+   985→    .toolbar { padding: 12px 20px; }
+   986→  }
+   987→  /* ── UPDATED FOOTER STYLES ── */
+   988→.footer-grid {
+   989→  display: grid;
+   990→  grid-template-columns: 1fr 1fr 1fr 1fr;
+   991→  gap: 40px;
+   992→  margin-bottom: 48px;
+   993→  padding-bottom: 40px;
+   994→  border-bottom: 1px solid rgba(255,255,255,0.08);
+   995→  align-items: start;
+   996→}
+   997→
+   998→/* "Visit" heading bold and slightly larger */
+   999→.footer-col-bold {
+  1000→  font-size: 13px !important;
+  1001→  font-weight: 700 !important;
+  1002→  color: #fff !important;
+  1003→  letter-spacing: 0.08em !important;
+  1004→  text-transform: uppercase;
+  1005→  margin-bottom: 18px;
+  1006→}
+  1007→
+  1008→/* Newsletter + logo row */
+  1009→.footer-newsletter-row {
+  1010→  display: flex;
+  1011→  align-items: center;
+  1012→  justify-content: space-between;
+  1013→  gap: 40px;
+  1014→  padding-bottom: 36px;
+  1015→  border-bottom: 1px solid rgba(255,255,255,0.07);
+  1016→  flex-wrap: wrap;
+  1017→}
+  1018→
+  1019→.footer-newsletter {
+  1020→  display: flex;
+  1021→  flex-direction: column;
+  1022→  gap: 12px;
+  1023→}
+  1024→
+  1025→.newsletter-label {
+  1026→  font-size: 13px;
+  1027→  font-weight: 500;
+  1028→  color: #fff;
+  1029→  letter-spacing: 0.04em;
+  1030→}
+  1031→
+  1032→.newsletter-form {
+  1033→  display: flex;
+  1034→  gap: 0;
+  1035→}
+  1036→
+  1037→.newsletter-form input {
+  1038→  padding: 10px 16px;
+  1039→  font-size: 13px;
+  1040→  font-family: var(--sans);
+  1041→  background: rgba(255,255,255,0.06);
+  1042→  border: 1px solid rgba(255,255,255,0.15);
+  1043→  border-right: none;
+  1044→  color: #fff;
+  1045→  width: 280px;
+  1046→  outline: none;
+  1047→  transition: border-color 0.2s;
+  1048→}
+  1049→.newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+  1050→.newsletter-form input:focus { border-color: rgba(255,255,255,0.35); }
+  1051→
+  1052→.newsletter-form button {
+  1053→  padding: 10px 20px;
+  1054→  font-size: 11px;
+  1055→  font-weight: 700;
+  1056→  letter-spacing: 0.08em;
+  1057→  text-transform: uppercase;
+  1058→  background: var(--linen);
+  1059→  color: var(--ink);
+  1060→  border: none;
+  1061→  border-radius: 4px;
+  1062→  cursor: pointer;
+  1063→  transition: background 0.2s;
+  1064→}
+  1065→.newsletter-form button:hover { background: #fff; }
+  1066→
+  1067→/* Logo + site name block bottom right */
+  1068→.footer-logo-block {
+  1069→  display: flex;
+  1070→  align-items: center;
+  1071→  gap: 1px;
+  1072→  flex-shrink: 0;
+  1073→}
+  1074→
+  1075→</style>
+  1076→</head>
+  1077→<body>
+  1078→
+  1079→<!-- ══════════════════════════════════
+  1080→     NAVIGATION
+  1081→══════════════════════════════════ -->
+  1082→<nav>
+  1083→  <div class="nav-logo" onclick="showPage('home')">
+  1084→    <!--
+  1085→      ══ LOGO IMAGE ════════════════════════════════════════════
+  1086→      When logo.png is ready, replace the .logo-mark div with:
+  1087→      <img src="./logo.png" alt="The Kashmir Archives" style="height:38px;">
+  1088→      ═══════════════════════════════════════════════════════ -->
+  1089→    <img src="./logo.png" alt="The Kashmir Archives" style="height:66px; max-height:84%;">
+  1090→  </div>
+  1091→
+  1092→  <div class="nav-links">
+  1093→    <a href="#" onclick="showPage('home')"       id="nav-home"       class="active">Home</a>
+  1094→    <a href="#" onclick="showPage('books')"      id="nav-books"      >Books</a>
+  1095→    <a href="#" onclick="showPage('books')"      id="nav-academia"   >Academia</a>
+  1096→    <a href="#" onclick="showPage('books')"      id="nav-magazines"  >Magazines</a>
+  1097→    <a href="#" onclick="showPage('books')"      id="nav-newspapers" >Newspapers</a>
+  1098→    <a href="#" onclick="showPage('books')"      id="nav-culture"    >Culture &amp; Arts</a>
+  1099→    <a href="#" onclick="showPage('books')"      id="nav-videos"     >Videos</a>
+  1100→    <a href="#" onclick="showPage('home')"       id="nav-about"      >About Us</a>
+  1101→  </div>
+  1102→
+  1103→  <div class="nav-right">
+  1104→    <a class="nav-donate" href="#">Donate</a>
+  1105→  </div>
+  1106→</nav>
+  1107→
+  1108→
+  1109→<!-- ══════════════════════════════════
+  1110→     HOME PAGE
+  1111→══════════════════════════════════ -->
+  1112→<div class="page active" id="page-home">
+  1113→
+  1114→  <!-- ── HERO SLIDESHOW ───────────────────── -->
+  1115→  <section class="hero" id="heroSection">
+  1116→
+  1117→    <!-- Crossfade image layers — swapped by JS to prevent body-bg bleed -->
+  1118→    <div class="hero-img-layer fade-in"  id="heroLayer1"></div>
+  1119→    <div class="hero-img-layer fade-out" id="heroLayer2"></div>
+  1120→
+  1121→    <div class="hero-counter" id="heroCounter">1 / 5</div>
+  1122→
+  1123→    <div class="hero-inner">
+  1124→      <h1 class="hero-title" id="heroTitle">
+  1125→        Preserving the<br>documented history<br>of Kashmir
+  1126→      </h1>
+  1127→      <p class="hero-subtitle" id="heroSubtitle">
+  1128→        A permanent digital archive of books, newspapers, academic papers, magazines, and cultural records — freely accessible to all.
+  1129→      </p>
+  1130→
+  1131→      <!-- Slideshow dot navigation -->
+  1132→      <div class="hero-controls">
+  1133→        <div class="hero-dots" id="heroDots"></div>
+  1134→      </div>
+  1135→    </div>
+  1136→    <div style="position:absolute; bottom:0; left:0; right:0; height:120px; background: linear-gradient(to bottom, transparent, rgba(15,18,16,0.75)); pointer-events:none; z-index:2;"></div>
+  1137→  </section>
+  1138→  <div class="hero-to-books-fade"></div>
+  1139→
+  1140→  <!-- ── BOOKS SECTION ─────────────────────── -->
+  1141→  <!--
+  1142→    ── BOOKS BACKGROUND IMAGE ───────────────────────────────────
+  1143→    Save your image as books-bg.jpg in the same folder.
+  1144→    Then add to .books-section in CSS:
+  1145→      background-image: url('./books-bg.jpg');
+  1146→      background-size: cover;
+  1147→    Once added, review button/text colors for contrast.
+  1148→    ──────────────────────────────────────────────────────────────
+  1149→  -->
+  1150→  <section class="books-section">
+  1151→    <h2 class="section-heading">BOOKS ON KASHMIR</h2>
+  1152→
+  1153→    <div class="slider-wrapper" style="padding: 0 28px; margin-top: 32px;">
+  1154→
+  1155→      <!-- Redesigned circular arrow buttons -->
+  1156→      <button class="slider-btn prev" id="slidePrev" onclick="slide(-1)" aria-label="Previous">
+  1157→        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  1158→          <path d="M13 16L7 10L13 4"/>
+  1159→        </svg>
+  1160→      </button>
+  1161→
+  1162→      <div class="slider-track-outer">
+  1163→        <div class="slider-track" id="sliderTrack">
+  1164→
+  1165→          <!--
+  1166→            ══ BOOK COVER IMAGES ═════════════════════════════════
+  1167→            Save each cover image in the same folder as this file.
+  1168→            Filenames: book1.jpg through book8.jpg
+  1169→            If a file is missing, a styled placeholder shows instead.
+  1170→            Clicking a book card should link to its PDF — replace
+  1171→            the onclick on each card with: window.open('./pdfs/book1.pdf')
+  1172→            ═════════════════════════════════════════════════════
+  1173→          -->
+  1174→
+  1175→          <div class="book-card-slide" onclick="window.open('./pdfs/book1.pdf')">
+  1176→            <div class="book-cover">
+  1177→              <img src="./book1.jpg" alt="Shah Alam" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Architect of Kashmir in the Aftermath of Partition</span></div>'">
+  1178→            </div>
+  1179→            <div class="book-card-body">
+  1180→              <div class="book-card-title">Architect of Kashmir in the Aftermath of Partition</div>
+  1181→              <div class="book-card-author">Shah Alam</div>
+  1182→            </div>
+  1183→          </div>
+  1184→
+  1185→          <div class="book-card-slide" onclick="window.open('./pdfs/book2.pdf')">
+  1186→            <div class="book-cover">
+  1187→              <img src="./book2.jpg" alt="Kashmiri Conflict" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Kashmiri Conflict: India, Pakistan &amp; the Unending War</span></div>'">
+  1188→            </div>
+  1189→            <div class="book-card-body">
+  1190→              <div class="book-card-title">Kashmiri Conflict: India, Pakistan and the Unending War</div>
+  1191→              <div class="book-card-author">Victoria Schofield</div>
+  1192→            </div>
+  1193→          </div>
+  1194→
+  1195→          <div class="book-card-slide" onclick="window.open('./pdfs/book3.pdf')">
+  1196→            <div class="book-cover">
+  1197→              <img src="./book3.jpg" alt="The Untrodden History" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Kashmir: The Untrodden History</span></div>'">
+  1198→            </div>
+  1199→            <div class="book-card-body">
+  1200→              <div class="book-card-title">Kashmir: The Untrodden History</div>
+  1201→              <div class="book-card-author">Christopher Snedden</div>
+  1202→            </div>
+  1203→          </div>
+  1204→
+  1205→          <div class="book-card-slide" onclick="window.open('./pdfs/book4.pdf')">
+  1206→            <div class="book-cover">
+  1207→              <img src="./book4.jpg" alt="Resist the Disappeared" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Resist the Disappeared: Military Occupation in J&amp;K</span></div>'">
+  1208→            </div>
+  1209→            <div class="book-card-body">
+  1210→              <div class="book-card-title">Resist the Disappeared: Military Occupation in Jammu &amp; Kashmir</div>
+  1211→              <div class="book-card-author">Activism and Discontent</div>
+  1212→            </div>
+  1213→          </div>
+  1214→
+  1215→          <div class="book-card-slide" onclick="window.open('./pdfs/book5.pdf')">
+  1216→            <div class="book-cover">
+  1217→              <img src="./book5.jpg" alt="Poor Growth" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Poor Growth: A Book of Critical Studies</span></div>'">
+  1218→            </div>
+  1219→            <div class="book-card-body">
+  1220→              <div class="book-card-title">Poor Growth: A Book of Critical Studies</div>
+  1221→              <div class="book-card-author">Ed. Various</div>
+  1222→            </div>
+  1223→          </div>
+  1224→
+  1225→          <div class="book-card-slide" onclick="window.open('./pdfs/book6.pdf')">
+  1226→            <div class="book-cover">
+  1227→              <img src="./book6.jpg" alt="Colonizing Kashmir" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Colonizing Kashmir: Street Building and Indian Occupation</span></div>'">
+  1228→            </div>
+  1229→            <div class="book-card-body">
+  1230→              <div class="book-card-title">Colonizing Kashmir: Street Building and Indian Occupation</div>
+  1231→              <div class="book-card-author">Khadra</div>
+  1232→            </div>
+  1233→          </div>
+  1234→
+  1235→          <div class="book-card-slide" onclick="window.open('./pdfs/book7.pdf')">
+  1236→            <div class="book-cover">
+  1237→              <img src="./book7.jpg" alt="Belgrave Handbook" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Belgrave Handbook: New Directions in International Studies</span></div>'">
+  1238→            </div>
+  1239→            <div class="book-card-body">
+  1240→              <div class="book-card-title">Belgrave Handbook of New Directions in International Studies</div>
+  1241→              <div class="book-card-author">Ed. Haley et al.</div>
+  1242→            </div>
+  1243→          </div>
+  1244→
+  1245→          <div class="book-card-slide" onclick="window.open('./pdfs/book8.pdf')">
+  1246→            <div class="book-cover">
+  1247→              <img src="./book8.jpg" alt="Exposing the Myth" onerror="this.parentNode.innerHTML='<div class=\'cover-placeholder\'><span>Kashmir: Exposing the Myth Behind the Narrative</span></div>'">
+  1248→            </div>
+  1249→            <div class="book-card-body">
+  1250→              <div class="book-card-title">Kashmir: Exposing the Myth Behind the Narrative</div>
+  1251→              <div class="book-card-author">Khalif Ishe</div>
+  1252→            </div>
+  1253→          </div>
+  1254→
+  1255→        </div>
+  1256→      </div>
+  1257→
+  1258→      <button class="slider-btn next" id="slideNext" onclick="slide(1)" aria-label="Next">
+  1259→        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+  1260→          <path d="M7 4L13 10L7 16"/>
+  1261→        </svg>
+  1262→      </button>
+  1263→    </div>
+  1264→
+  1265→    <div class="slider-dots" id="sliderDots"></div>
+  1266→
+  1267→    <div class="centered-action" style="margin-top:32px;">
+  1268→      <button class="view-all-box" onclick="showPage('books')">View All Books &rarr;</button>
+  1269→    </div>
+  1270→  </section>
+  1271→
+  1272→  <!-- ── VIDEO SECTION ─────────────────────── -->
+  1273→  <section class="video-section">
+  1274→    <!-- "Documentaries & Reports" eyebrow REMOVED -->
+  1275→    <!-- "Videos" heading — centred, larger -->
+  1276→    <h2 class="video-section-heading">VIDEOS</h2>
+  1277→
+  1278→    <div class="video-grid">
+  1279→
+  1280→      <!--
+  1281→        ══ VIDEO CARDS ═══════════════════════════════════════════
+  1282→        onclick opens the video in a new tab per client request.
+  1283→        Replace the # in onclick with the actual YouTube/Al Jazeera URL.
+  1284→        ═════════════════════════════════════════════════════════
+  1285→      -->
+  1286→      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=REPLACE_WITH_REAL_URL', '_blank')">
+  1287→        <div class="video-thumb">
+  1288→          <div class="play-icon"></div>
+  1289→          <div class="video-source">Al Jazeera · 48 min</div>
+  1290→        </div>
+  1291→        <div class="video-body">
+  1292→          <div class="video-title">Kashmir: The Forgotten Conflict</div>
+  1293→          <div class="video-meta">Al Jazeera English · 2023</div>
+  1294→        </div>
+  1295→      </div>
+  1296→
+  1297→      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=REPLACE_WITH_REAL_URL', '_blank')">
+  1298→        <div class="video-thumb">
+  1299→          <div class="play-icon"></div>
+  1300→          <div class="video-source">BBC News · 22 min</div>
+  1301→        </div>
+  1302→        <div class="video-body">
+  1303→          <div class="video-title">Life Under Article 370</div>
+  1304→          <div class="video-meta">BBC News · 2019</div>
+  1305→        </div>
+  1306→      </div>
+  1307→
+  1308→      <div class="video-card" onclick="window.open('https://www.youtube.com/watch?v=REPLACE_WITH_REAL_URL', '_blank')">
+  1309→        <div class="video-thumb">
+  1310→          <div class="play-icon"></div>
+  1311→          <div class="video-source">DW Documentary · 35 min</div>
+  1312→        </div>
+  1313→        <div class="video-body">
+  1314→          <div class="video-title">Missing Persons of Kashmir</div>
+  1315→          <div class="video-meta">DW Documentary · 2021</div>
+  1316→        </div>
+  1317→      </div>
+  1318→
+  1319→    </div>
+  1320→
+  1321→    <!-- Explore all videos button — centred below cards -->
+  1322→    <div class="video-cta">
+  1323→      <a class="btn-explore-videos" href="#" onclick="showPage('books')">Explore all videos &rarr;</a>
+  1324→    </div>
+  1325→  </section>
+  1326→
+  1327→  <!-- ── MISSION BAND ──────────────────────── -->
+  1328→  <div class="mission-band" id="mission">
+  1329→    <div class="mission-left">
+  1330→      <!-- "Our Mission" — large, centred treatment -->
+  1331→      <span class="mission-tag">Our Mission</span>
+  1332→      <h2>A repository for those who seek the truth about Kashmir.</h2>
+  1333→    </div>
+  1334→    <div class="mission-body">
+  1335→      <p>The Kashmir Archives is a digital repository dedicated to the documentation and preservation of historical, cultural, and political materials related to Kashmir. The archive brings together primary and secondary sources — texts, images, books, documentaries, films, academic papers, and records — to support research, critical inquiry, and informed public engagement.</p>
+  1336→      <p>Guided by principles of accuracy, context, and accessibility, The Kashmir Archives aims to provide a long-term resource for scholars, students, journalists, and others seeking to understand Kashmir's complex histories and lived realities.</p>
+  1337→    </div>
+  1338→  </div>
+  1339→
+  1340→  <!-- ── ABOUT SECTION ─────────────────────── -->
+  1341→  <div class="about-section">
+  1342→    <div>
+  1343→      <!-- "ABOUT US" — larger per client -->
+  1344→      <h2>ABOUT US</h2>
+  1345→    </div>
+  1346→    <p>The Kashmir Archives was established by a journalist and researcher committed to ensuring that Kashmir's documented history remains freely accessible — beyond the reach of censorship, political pressure, or institutional erasure. All content is preserved for educational and historical purposes.</p>
+  1347→  </div>
+  1348→
+  1349→  <!-- ── FOOTER ────────────────────────────── -->
+  1350→  <!-- ── FOOTER — updated per client reference ── -->
+  1351→<footer>
+  1352→  <div class="footer-grid">
+  1353→
+  1354→    <div class="footer-col">
+  1355→      <h4 class="footer-col-bold">Visit</h4>
+  1356→      <a href="#">Search the archives</a>
+  1357→      <a href="#">Newspapers</a>
+  1358→      <a href="#">Magazines</a>
+  1359→      <a href="#">Papers</a>
+  1360→      <a href="#">Posters</a>
+  1361→      <a href="#">Photographs</a>
+  1362→    </div>
+  1363→
+  1364→    <div class="footer-col" style="display:flex; flex-direction:column; gap:32px;">
+  1365→      <div>
+  1366→        <h4>Submit your Archive</h4>
+  1367→        <a href="#">FAQ</a>
+  1368→      </div>
+  1369→      <div>
+  1370→        <h4>Contact Us</h4>
+  1371→        <a href="#">Address</a>
+  1372→        <a href="#">Email</a>
+  1373→      </div>
+  1374→    </div>
+  1375→
+  1376→    <div class="footer-col">
+  1377→      <h4>About</h4>
+  1378→      <a href="#">Kashmir Archives</a>
+  1379→      <a href="#">Press &amp; Media</a>
+  1380→      <a href="#">Opportunities</a>
+  1381→      <a href="#">Open Calls</a>
+  1382→    </div>
+  1383→
+  1384→    <div class="footer-col">
+  1385→      <h4>Social</h4>
+  1386→      <div class="social-links">
+  1387→        <a class="social-btn" href="#">X / Twitter</a>
+  1388→        <a class="social-btn" href="#">Facebook</a>
+  1389→        <a class="social-btn" href="#">Instagram</a>
+  1390→        <a class="social-btn" href="#">YouTube</a>
+  1391→        <a class="social-btn" href="#">Telegram</a>
+  1392→      </div>
+  1393→    </div>
+  1394→
+  1395→  </div>
+  1396→
+  1397→  <!-- Newsletter + Logo row -->
+  1398→  <div class="footer-newsletter-row">
+  1399→    <div class="footer-newsletter">
+  1400→      <span class="newsletter-label">Join our newsletter</span>
+  1401→      <div class="newsletter-form">
+  1402→        <input type="email" placeholder="Your email address"/>
+  1403→        <button>Subscribe</button>
+  1404→      </div>
+  1405→    </div>
+  1406→    <div class="footer-logo-block">
+  1407→      <img src="./logo.png" alt="The Kashmir Archives" style="height:66px;"/>
+  1408→    </div>
+  1409→  </div>
+  1410→</footer>
+  1411→
+  1412→</div><!-- /page-home -->
+  1413→
+  1414→
+  1415→<!-- ══════════════════════════════════
+  1416→     BOOKS PAGE (inner page)
+  1417→══════════════════════════════════ -->
+  1418→<div class="page" id="page-books">
+  1419→
+  1420→  <div class="page-header">
+  1421→    <div class="page-header-eyebrow">The Kashmir Archives</div>
+  1422→    <h1>Books</h1>
+  1423→    <p>967 digitised books — history, politics, human rights, culture and memoir</p>
+  1424→  </div>
+  1425→
+  1426→  <div class="toolbar">
+  1427→    <div class="search-box">
+  1428→      <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+  1429→        <circle cx="8.5" cy="8.5" r="5.5"/><path d="M13.5 13.5L18 18"/>
+  1430→      </svg>
+  1431→      <input type="text" id="bookSearch" placeholder="Search by title or author…" oninput="filterBooks()"/>
+  1432→    </div>
+  1433→    <select class="filter-select" id="catFilter" onchange="filterBooks()">
+  1434→      <option value="">All categories</option>
+  1435→      <option>History</option><option>Politics</option>
+  1436→      <option>Human Rights</option><option>Culture</option><option>Memoir</option>
+  1437→    </select>
+  1438→    <select class="filter-select" id="langFilter" onchange="filterBooks()">
+  1439→      <option value="">All languages</option>
+  1440→      <option>English</option><option>Urdu</option><option>Kashmiri</option>
+  1441→    </select>
+  1442→    <select class="filter-select" id="sortFilter" onchange="filterBooks()">
+  1443→      <option value="num">Number order</option>
+  1444→      <option value="az">A – Z</option>
+  1445→      <option value="year">By year</option>
+  1446→    </select>
+  1447→  </div>
+  1448→
+  1449→  <div class="count-strip" id="countStrip">Showing <b>20</b> of <b>967</b> books</div>
+  1450→
+  1451→  <div class="books-page-content">
+  1452→    <div class="books-list" id="booksList"></div>
+  1453→    <div class="pagination" id="pagination"></div>
+  1454→  </div>
+  1455→
+  1456→  <!-- Disclaimer copied to Books page per client request -->
+  1457→  <div class="disclaimer">
+  1458→    <span class="disclaimer-label">Disclaimer</span>
+  1459→    <p>No copyright infringement intended. All content posted here is for educational purposes only. Get in touch with us if you want to have something removed.</p>
+  1460→  </div>
+  1461→
+  1462→</div><!-- /page-books -->
+  1463→
+  1464→
+  1465→<!-- ══════════════════════════════════
+  1466→     JAVASCRIPT
+  1467→══════════════════════════════════ -->
+  1468→<script>
+  1469→
+  1470→/* ── PAGE NAVIGATION ─────────────────────────── */
+  1471→function showPage(id) {
+  1472→  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  1473→  document.getElementById('page-' + id).classList.add('active');
+  1474→  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  1475→  const el = document.getElementById('nav-' + id);
+  1476→  if (el) el.classList.add('active');
+  1477→  window.scrollTo(0, 0);
+  1478→}
+  1479→
+  1480→/* ── HERO SLIDESHOW ──────────────────────────────
+  1481→   5 slides, each with its own:
+  1482→   - background image (hero1.jpg … hero5.jpg)
+  1483→   - headline
+  1484→   - tagline
+  1485→   Auto-advances every 5 seconds.
+  1486→   ──────────────────────────────────────────── */
+  1487→const heroSlides = [
+  1488→  {
+  1489→    img: './hero1.jpg',
+  1490→    title: 'Preserving the<br>documented history<br>of Kashmir',
+  1491→    subtitle: 'A permanent digital archive of books, newspapers, academic papers, magazines, and cultural records — freely accessible to all.'
+  1492→  },
+  1493→  {
+  1494→    img: './hero2.jpg',
+  1495→    title: 'A history that<br>refuses to<br>be forgotten',
+  1496→    subtitle: 'Decades of journalism, scholarship, and testimony — digitised, archived, and protected from erasure.'
+  1497→  },
+  1498→  {
+  1499→    img: './hero3.jpg',
+  1500→    title: 'Every document<br>is an act of<br>witness',
+  1501→    subtitle: 'Over 967 books, 300+ academic papers, newspapers, and cultural records. All freely available.'
+  1502→  },
+  1503→  {
+  1504→    img: './hero4.jpg',
+  1505→    title: 'The record of<br>a people<br>and their land',
+  1506→    subtitle: 'From the 1947 Partition to the present — Kashmir\'s story, in its own words and images.'
+  1507→  },
+  1508→  {
+  1509→    img: './hero5.jpg',
+  1510→    title: 'Beyond the reach<br>of censorship<br>and erasure',
+  1511→    subtitle: 'Hosted outside Indian jurisdiction. Free, open, and permanent. This archive belongs to everyone.'
+  1512→  }
+  1513→];
+  1514→
+  1515→let heroIndex = 0;
+  1516→let heroTimer = null;
+  1517→
+  1518→function buildHeroDots() {
+  1519→  const dotsEl = document.getElementById('heroDots');
+  1520→  dotsEl.innerHTML = '';
+  1521→  heroSlides.forEach((_, i) => {
+  1522→    const d = document.createElement('div');
+  1523→    d.className = 'hero-dot' + (i === 0 ? ' active' : '');
+  1524→    d.onclick = () => goHeroSlide(i);
+  1525→    dotsEl.appendChild(d);
+  1526→  });
+  1527→}
+  1528→
+  1529→/* Which layer is currently showing (1 or 2) */
+  1530→let heroActiveLayer = 1;
+  1531→
+  1532→function goHeroSlide(i) {
+  1533→  heroIndex = (i + heroSlides.length) % heroSlides.length;
+  1534→  const slide = heroSlides[heroIndex];
+  1535→  const layer1 = document.getElementById('heroLayer1');
+  1536→  const layer2 = document.getElementById('heroLayer2');
+  1537→  const title   = document.getElementById('heroTitle');
+  1538→  const subtitle = document.getElementById('heroSubtitle');
+  1539→  const counter  = document.getElementById('heroCounter');
+  1540→
+  1541→  /* Determine which layer is hidden and load the new image onto it */
+  1542→  const incoming = heroActiveLayer === 1 ? layer2 : layer1;
+  1543→  const outgoing = heroActiveLayer === 1 ? layer1 : layer2;
+  1544→
+  1545→  incoming.style.backgroundImage = `url('${slide.img}')`;
+  1546→  /* Force reflow so transition fires */
+  1547→  incoming.getBoundingClientRect();
+  1548→  incoming.classList.remove('fade-out');
+  1549→  incoming.classList.add('fade-in');
+  1550→  outgoing.classList.remove('fade-in');
+  1551→  outgoing.classList.add('fade-out');
+  1552→
+  1553→  heroActiveLayer = heroActiveLayer === 1 ? 2 : 1;
+  1554→
+  1555→  /* Update text */
+  1556→  title.innerHTML = slide.title;
+  1557→  subtitle.textContent = slide.subtitle;
+  1558→  counter.textContent = `${heroIndex + 1} / ${heroSlides.length}`;
+  1559→  document.querySelectorAll('.hero-dot').forEach((d, idx) => {
+  1560→    d.classList.toggle('active', idx === heroIndex);
+  1561→  });
+  1562→
+  1563→  /* Reset auto-timer */
+  1564→  clearInterval(heroTimer);
+  1565→  heroTimer = setInterval(() => goHeroSlide(heroIndex + 1), 5000);
+  1566→}
+  1567→
+  1568→
+  1569→/* Initialise hero — load first image directly onto layer 1 */
+  1570→buildHeroDots();
+  1571→document.getElementById('heroLayer1').style.backgroundImage = `url('${heroSlides[0].img}')`;
+  1572→heroTimer = setInterval(() => goHeroSlide(heroIndex + 1), 5000);
+  1573→
+  1574→
+  1575→/* ── BOOK SLIDER ─────────────────────────────── */
+  1576→const BOOKS_PER_VIEW = 4;
+  1577→const TOTAL_BOOKS_SLIDE = 8;
+  1578→let slideIndex = 0;
+  1579→
+  1580→function buildDots() {
+  1581→  const dots = document.getElementById('sliderDots');
+  1582→  const pages = Math.ceil(TOTAL_BOOKS_SLIDE / BOOKS_PER_VIEW);
+  1583→  dots.innerHTML = '';
+  1584→  for (let i = 0; i < pages; i++) {
+  1585→    const d = document.createElement('div');
+  1586→    d.className = 'dot' + (i === 0 ? ' active' : '');
+  1587→    d.onclick = () => goSlide(i);
+  1588→    dots.appendChild(d);
+  1589→  }
+  1590→}
+  1591→
+  1592→function goSlide(i) {
+  1593→  const pages = Math.ceil(TOTAL_BOOKS_SLIDE / BOOKS_PER_VIEW);
+  1594→  slideIndex = Math.max(0, Math.min(i, pages - 1));
+  1595→  const track = document.getElementById('sliderTrack');
+  1596→  const cardW = track.children[0].offsetWidth + 20;
+  1597→  track.style.transform = `translateX(-${slideIndex * BOOKS_PER_VIEW * cardW}px)`;
+  1598→  document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === slideIndex));
+  1599→}
+  1600→
+  1601→function slide(dir) {
+  1602→  goSlide(slideIndex + dir);
+  1603→}
+  1604→
+  1605→buildDots();
+  1606→
+  1607→
+  1608→/* ── BOOKS PAGE DATA & RENDER ───────────────── */
+  1609→const TITLES = [
+  1610→  "The Vale of Kashmir: A Complete History","Occupations and Resistance in the Valley",
+  1611→  "Kashmir: A Disputed Legacy","Voices from the Jhelum","Human Rights in Occupied Kashmir",
+  1612→  "The Wular Weavers — A Cultural Account","Political Geography of South Asia",
+  1613→  "Testimonies of the Missing","Art and Architecture of the Valley",
+  1614→  "The 1947 Partition and Its Aftermath","Sufism and Society in Kashmir",
+  1615→  "Armed Resistance: A Historical Analysis","The Press Under Siege",
+  1616→  "Women of the Valley — Oral Histories","Ecology of the Himalayan Region",
+  1617→  "Education and Colonial Legacy","Trade Routes of Ancient Kashmir",
+  1618→  "The Chinars Still Stand","Journalism Under Occupation","Shawl Weaving and Identity",
+  1619→];
+  1620→const AUTHORS = [
+  1621→  "Mohibul Haq","Tariq Ali","Alastair Lamb","Prem Nath Bazaz","Gautam Navlakha",
+  1622→  "Mridu Rai","Basharat Peer","Nyla Ali Khan","Siddiq Wahid","Hafsa Kanjwal",
+  1623→  "Abdul Ghani Sheikh","Zafar Meraj","Agha Ashraf Ali","Nusrat Fatima","Parvaiz Bukhari",
+  1624→  "Mushtaq Ul Haq","Irfan Habib","Khalid Bashir Ahmed","Sanjay Kak","David Devadas"
+  1625→];
+  1626→const CATS = ["History","Politics","Human Rights","Culture","Memoir","History","Politics","Human Rights","Culture","Memoir","History","Politics","Human Rights","Culture","Memoir","History","Politics","Human Rights","Culture","Memoir"];
+  1627→const LANGS = ["English","English","Urdu","English","Urdu","English","Kashmiri","English","Urdu","English","English","Urdu","English","English","Kashmiri","English","Urdu","English","English","English"];
+  1628→const YEARS = [1947,1952,1965,1971,1979,1983,1988,1990,1994,1997,2001,2004,2007,2010,2013,2015,2017,2019,2021,2023];
+  1629→const TAG_MAP = {History:'tag-history',Politics:'tag-politics','Human Rights':'tag-rights',Culture:'tag-culture',Memoir:'tag-memoir'};
+  1630→
+  1631→const allBooks = Array.from({length:967},(_,i)=>({
+  1632→  num: i+1, title: TITLES[i%20], author: AUTHORS[i%20],
+  1633→  cat: CATS[i%20], lang: LANGS[i%20], year: YEARS[i%20],
+  1634→}));
+  1635→
+  1636→let filtered = [...allBooks], currentPage = 1;
+  1637→const PER = 20;
+  1638→
+  1639→function filterBooks() {
+  1640→  const q = document.getElementById('bookSearch').value.toLowerCase();
+  1641→  const cat = document.getElementById('catFilter').value;
+  1642→  const lang = document.getElementById('langFilter').value;
+  1643→  const sort = document.getElementById('sortFilter').value;
+  1644→  filtered = allBooks.filter(b =>
+  1645→    (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)) &&
+  1646→    (!cat || b.cat === cat) &&
+  1647→    (!lang || b.lang === lang)
+  1648→  );
+  1649→  if (sort === 'az') filtered.sort((a,b) => a.title.localeCompare(b.title));
+  1650→  else if (sort === 'year') filtered.sort((a,b) => a.year - b.year);
+  1651→  else filtered.sort((a,b) => a.num - b.num);
+  1652→  currentPage = 1;
+  1653→  renderBooks();
+  1654→}
+  1655→
+  1656→function renderBooks() {
+  1657→  const total = filtered.length;
+  1658→  const slice = filtered.slice((currentPage-1)*PER, currentPage*PER);
+  1659→  document.getElementById('countStrip').innerHTML = `Showing <b>${slice.length}</b> of <b>${total.toLocaleString()}</b> books`;
+  1660→  document.getElementById('booksList').innerHTML = slice.map(b => `
+  1661→    <div class="book-list-row">
+  1662→      <div class="bl-num">${b.num}</div>
+  1663→      <div class="bl-info">
+  1664→        <div class="bl-title">${b.title}</div>
+  1665→        <div class="bl-author">by ${b.author}</div>
+  1666→      </div>
+  1667→      <span class="bl-tag ${TAG_MAP[b.cat]}">${b.cat}</span>
+  1668→      <div class="bl-lang">${b.lang}</div>
+  1669→      <div class="bl-year">${b.year}</div>
+  1670→      <button class="read-btn" onclick="window.open('./pdfs/book${b.num}.pdf')">Read PDF</button>
+  1671→    </div>
+  1672→  `).join('');
+  1673→  const totalPages = Math.ceil(total / PER);
+  1674→  const pg = document.getElementById('pagination');
+  1675→  if (totalPages <= 1) { pg.innerHTML = ''; return; }
+  1676→  let html = '';
+  1677→  if (currentPage > 1) html += `<div class="pg" onclick="goPage(${currentPage-1})">&#8592;</div>`;
+  1678→  for (let p = Math.max(1, currentPage-2); p <= Math.min(totalPages, currentPage+2); p++) {
+  1679→    html += `<div class="pg${p===currentPage?' active':''}" onclick="goPage(${p})">${p}</div>`;
+  1680→  }
+  1681→  if (currentPage < totalPages) html += `<div class="pg" onclick="goPage(${currentPage+1})">&#8594;</div>`;
+  1682→  pg.innerHTML = html;
+  1683→}
+  1684→
+  1685→function goPage(p) {
+  1686→  currentPage = p;
+  1687→  renderBooks();
+  1688→  document.querySelector('.page.active').scrollIntoView();
+  1689→}
+  1690→
+  1691→renderBooks();
+  1692→
+  1693→/* ── HIDE/SHOW NAV ON SCROLL ─────────────────────────────── */
+  1694→let lastScrollY = window.scrollY;
+  1695→const mainNav = document.querySelector('nav');
+  1696→const solidThreshold = () => window.innerHeight * 0.75;
+  1697→
+  1698→window.addEventListener('scroll', function() {
+  1699→  const currentY = window.scrollY;
+  1700→
+  1701→  /* Stay transparent until 75% of hero is scrolled past */
+  1702→  if (currentY < solidThreshold()) {
+  1703→    mainNav.classList.remove('nav-scrolled');
+  1704→    mainNav.classList.remove('nav-hidden');
+  1705→    lastScrollY = currentY;
+  1706→    return;
+  1707→  }
+  1708→
+  1709→  mainNav.classList.add('nav-scrolled');
+  1710→
+  1711→  if (currentY > lastScrollY + 80) {
+  1712→    mainNav.classList.add('nav-hidden');
+  1713→    lastScrollY = currentY;
+  1714→  } else if (currentY < lastScrollY - 10) {
+  1715→    mainNav.classList.remove('nav-hidden');
+  1716→    lastScrollY = currentY;
+  1717→  }
+  1718→}, { passive: true });
+  1719→</script>
+  1720→</body>
+  1721→</html>

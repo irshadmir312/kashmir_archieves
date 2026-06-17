@@ -1,0 +1,1953 @@
+     1→/* ─────────────────────────────────────────
+     2→   CSS VARIABLES
+     3→───────────────────────────────────────── */
+     4→:root {
+     5→  --slate:      #3E4D57;
+     6→  --slate-dark: #2A343C;
+     7→  --linen:      #E8E6D9;
+     8→  --linen-dark: #DEDAD0;
+     9→  --white:      #FAFAF8;
+    10→  --ink:        #1A1C1B;
+    11→  --ink-muted:  #5A5C58;
+    12→  --ink-faint:  #9A9C98;
+    13→  --red:        #D93025;
+    14→  --green:      #2D5A3D;
+    15→  --green-l:    #4A7A5A;
+    16→  --border:     #D0CEC4;
+    17→  --sans:       'DM Sans', system-ui, sans-serif;
+    18→}
+    19→
+    20→*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    21→html { scroll-behavior: smooth; }
+    22→
+    23→body {
+    24→  font-family: var(--sans);
+    25→  color: var(--ink);
+    26→  font-size: 16px;
+    27→  line-height: 1.7;
+    28→  background: var(--linen);
+    29→}
+    30→
+    31→/* ─────────────────────────────────────────
+    32→   NAVIGATION
+    33→───────────────────────────────────────── */
+    34→nav {
+    35→  position: fixed;
+    36→  top: 0;
+    37→  left: 0;
+    38→  right: 0;
+    39→  z-index: 200;
+    40→  background: transparent;
+    41→  display: flex;
+    42→  align-items: center;
+    43→  justify-content: space-between;
+    44→  padding: 0 40px;
+    45→  height: 72px;
+    46→  border-bottom: none;
+    47→  transition: background 0.35s ease,
+    48→              transform 0.35s ease,
+    49→              box-shadow 0.35s ease;
+    50→}
+    51→.nav-scrolled {
+    52→  background: var(--slate-dark) !important;
+    53→  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    54→}
+    55→.nav-hidden {
+    56→  transform: translateY(-100%);
+    57→}
+    58→
+    59→.nav-logo {
+    60→  display: flex;
+    61→  align-items: center;
+    62→  gap: 10px;
+    63→  text-decoration: none;
+    64→  cursor: pointer;
+    65→}
+    66→
+    67→.nav-links {
+    68→  display: flex;
+    69→  gap: 0;
+    70→}
+    71→.nav-links a {
+    72→  font-size: 14px;
+    73→  font-weight: 700;
+    74→  letter-spacing: 0.07em;
+    75→  text-transform: uppercase;
+    76→  color: rgba(255,255,255,1);
+    77→  text-decoration: none;
+    78→  padding: 0 14px;
+    79→  height: 72px;
+    80→  display: flex;
+    81→  align-items: center;
+    82→  transition: color 0.2s;
+    83→}
+    84→.nav-links a:hover { color: rgba(232,230,217,0.75); }
+    85→.nav-links a.active { color: #fff; }
+    86→
+    87→.nav-right { display: flex; align-items: center; gap: 14px; }
+    88→
+    89→.nav-donate {
+    90→  font-size: 11px;
+    91→  font-weight: 700;
+    92→  letter-spacing: 0.09em;
+    93→  text-transform: uppercase;
+    94→  background: rgba(232,230,217,0.9);
+    95→  color: var(--ink);
+    96→  padding: 9px 20px;
+    97→  border-radius: 4px;
+    98→  text-decoration: none;
+    99→  transition: background 0.2s, color 0.2s;
+   100→}
+   101→.nav-donate:hover { background: var(--linen-dark); }
+   102→
+   103→/* ═══════════════════════════════════════════
+   104→   HERO SECTION — SLIDESHOW
+   105→═══════════════════════════════════════════ */
+   106→.hero {
+   107→  min-height: 100vh;
+   108→  display: flex;
+   109→  flex-direction: column;
+   110→  justify-content: flex-end;
+   111→  padding: 80px 40px 72px;
+   112→  position: relative;
+   113→  overflow: hidden;
+   114→  background: none;
+   115→  background-color: #1A1C1B;
+   116→  isolation: isolate;
+   117→  margin: 0;
+   118→}
+   119→
+   120→.hero-img-layer {
+   121→  position: absolute;
+   122→  inset: 0;
+   123→  background-size: cover;
+   124→  background-position: center center;
+   125→  transition: opacity 0.8s ease;
+   126→  z-index: 0;
+   127→}
+   128→.hero-img-layer.fade-out { opacity: 0; }
+   129→.hero-img-layer.fade-in  { opacity: 1; }
+   130→
+   131→.hero::after {
+   132→  content: '';
+   133→  position: absolute;
+   134→  inset: 0;
+   135→  background: linear-gradient(
+   136→    180deg,
+   137→    rgba(20, 16, 14, 0.15)  0%,
+   138→    rgba(20, 16, 14, 0.50) 50%,
+   139→    rgba(20, 16, 14, 0.85) 85%,
+   140→    rgba(15, 18, 16, 0.55) 100%
+   141→  );
+   142→  pointer-events: none;
+   143→  z-index: 2;
+   144→}
+   145→
+   146→.hero-inner {
+   147→  position: relative;
+   148→  z-index: 3;
+   149→  max-width: 700px;
+   150→}
+   151→
+   152→.hero-title {
+   153→  font-family: var(--sans);
+   154→  font-size: clamp(40px, 5.5vw, 72px);
+   155→  font-weight: 700;
+   156→  color: #F0EDE4;
+   157→  line-height: 1.08;
+   158→  margin-bottom: 18px;
+   159→  letter-spacing: -0.01em;
+   160→}
+   161→
+   162→.hero-subtitle {
+   163→  font-size: 17px;
+   164→  font-weight: 300;
+   165→  color: rgba(240,237,228,0.7);
+   166→  max-width: 520px;
+   167→  line-height: 1.75;
+   168→  margin-bottom: 48px;
+   169→}
+   170→
+   171→.hero-controls {
+   172→  display: flex;
+   173→  align-items: center;
+   174→  gap: 20px;
+   175→}
+   176→
+   177→.hero-dots {
+   178→  display: flex;
+   179→  gap: 10px;
+   180→  align-items: center;
+   181→}
+   182→.hero-dot {
+   183→  width: 8px;
+   184→  height: 8px;
+   185→  border-radius: 50%;
+   186→  background: rgba(255,255,255,0.35);
+   187→  cursor: pointer;
+   188→  transition: background 0.2s, transform 0.2s;
+   189→}
+   190→.hero-dot.active {
+   191→  background: #fff;
+   192→  transform: scale(1.25);
+   193→}
+   194→
+   195→.hero-counter {
+   196→  position: absolute;
+   197→  top: 32px;
+   198→  right: 40px;
+   199→  z-index: 3;
+   200→  font-size: 12px;
+   201→  font-weight: 500;
+   202→  letter-spacing: 0.15em;
+   203→  color: rgba(255,255,255,0.45);
+   204→}
+   205→
+   206→.hero-bottom-fade {
+   207→  position: absolute;
+   208→  bottom: 0;
+   209→  left: 0;
+   210→  right: 0;
+   211→  height: 120px;
+   212→  background: linear-gradient(to bottom, transparent, rgba(15,18,16,0.75));
+   213→  pointer-events: none;
+   214→  z-index: 2;
+   215→}
+   216→
+   217→/* ═══════════════════════════════════════════
+   218→   BOOKS SECTION
+   219→═══════════════════════════════════════════ */
+   220→.home-section {
+   221→  padding: 72px 40px;
+   222→  background: var(--linen);
+   223→}
+   224→.home-section + .home-section { border-top: 1px solid var(--border); }
+   225→
+   226→.section-eyebrow {
+   227→  font-size: 10.5px;
+   228→  font-weight: 600;
+   229→  letter-spacing: 0.2em;
+   230→  text-transform: uppercase;
+   231→  color: var(--green);
+   232→  margin-bottom: 10px;
+   233→}
+   234→
+   235→.section-heading {
+   236→  font-family: var(--sans);
+   237→  font-size: 34px;
+   238→  font-weight: 700;
+   239→  color: var(--ink);
+   240→  margin-bottom: 6px;
+   241→  letter-spacing: -0.01em;
+   242→  text-align: center;
+   243→}
+   244→
+   245→.section-subhead {
+   246→  font-size: 14px;
+   247→  color: var(--ink-muted);
+   248→  margin-bottom: 36px;
+   249→  max-width: 520px;
+   250→  text-align: center;
+   251→  margin-left: auto;
+   252→  margin-right: auto;
+   253→}
+   254→
+   255→.hero-to-books-fade {
+   256→  height: 100px;
+   257→  background: linear-gradient(
+   258→    to bottom,
+   259→    rgba(20, 16, 14, 0.85) 0%,
+   260→    var(--linen) 100%
+   261→  );
+   262→  margin: 0;
+   263→  padding: 0;
+   264→}
+   265→
+   266→.books-section {
+   267→  padding: 44px 40px 52px;
+   268→  background: var(--linen);
+   269→}
+   270→.books-section .section-eyebrow { color: var(--green); }
+   271→.books-section .section-heading { color: var(--ink); }
+   272→.books-section .view-all-box { color: var(--ink); border-color: var(--ink); }
+   273→.books-section .view-all-box:hover { background: var(--ink); color: var(--linen); }
+   274→.books-section .slider-btn { background: var(--ink); color: #fff; border: none; }
+   275→.books-section .slider-btn:hover { background: var(--green); }
+   276→.books-section .dot { background: var(--border); }
+   277→.books-section .dot.active { background: var(--green); }
+   278→
+   279→.slider-wrapper { position: relative; }
+   280→.slider-track-outer { overflow: hidden; }
+   281→.slider-track {
+   282→  display: flex;
+   283→  gap: 20px;
+   284→  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   285→}
+   286→
+   287→.book-card-slide {
+   288→  flex: 0 0 calc(25% - 15px);
+   289→  min-width: 0;
+   290→  background: var(--white);
+   291→  border: 1px solid var(--border);
+   292→  border-radius: 8px;
+   293→  overflow: hidden;
+   294→  cursor: pointer;
+   295→  transform: translateY(0) scale(1);
+   296→  will-change: transform;
+   297→  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+   298→  display: flex;
+   299→  flex-direction: column;
+   300→}
+   301→
+   302→.book-card-slide:hover {
+   303→  border-color: var(--green);
+   304→  transform: translateY(-8px) scale(1.01);
+   305→  box-shadow: 0 20px 48px rgba(45,90,61,0.22), 0 4px 12px rgba(45,90,61,0.10);
+   306→}
+   307→
+   308→.book-cover {
+   309→  width: 100%;
+   310→  aspect-ratio: 3/4;
+   311→  overflow: hidden;
+   312→  background: var(--linen-dark);
+   313→  flex-shrink: 0;
+   314→  border-radius: 8px 8px 0 0;
+   315→}
+   316→.book-cover img {
+   317→  width: 100%;
+   318→  height: 100%;
+   319→  object-fit: cover;
+   320→  object-position: center top;
+   321→  display: block;
+   322→  transition: transform 0.45s ease;
+   323→}
+   324→.book-card-slide:hover .book-cover img { transform: scale(1.06); }
+   325→
+   326→.cover-placeholder {
+   327→  width: 100%;
+   328→  height: 100%;
+   329→  background: var(--slate);
+   330→  display: flex;
+   331→  flex-direction: column;
+   332→  align-items: center;
+   333→  justify-content: center;
+   334→  padding: 20px;
+   335→  text-align: center;
+   336→  transition: background 0.25s;
+   337→}
+   338→.book-card-slide:hover .cover-placeholder { background: var(--green); }
+   339→.cover-placeholder span {
+   340→  font-size: 11px;
+   341→  font-weight: 500;
+   342→  letter-spacing: 0.06em;
+   343→  text-transform: uppercase;
+   344→  color: rgba(232,230,217,0.8);
+   345→  line-height: 1.5;
+   346→}
+   347→
+   348→.book-card-body {
+   349→  padding: 10px 12px 14px;
+   350→  display: flex;
+   351→  flex-direction: column;
+   352→  gap: 4px;
+   353→  flex: 1;
+   354→  min-height: 60px;
+   355→}
+   356→.book-card-title {
+   357→  font-size: 13px;
+   358→  font-weight: 600;
+   359→  color: var(--ink);
+   360→  line-height: 1.4;
+   361→  display: -webkit-box;
+   362→  -webkit-line-clamp: 3;
+   363→  -webkit-box-orient: vertical;
+   364→  line-clamp: 3;
+   365→  overflow: hidden;
+   366→}
+   367→.book-card-author {
+   368→  font-size: 12px;
+   369→  color: var(--ink-muted);
+   370→  margin-top: auto;
+   371→}
+   372→
+   373→.slider-btn {
+   374→  position: absolute;
+   375→  top: 50%;
+   376→  transform: translateY(-50%);
+   377→  z-index: 10;
+   378→  width: 46px;
+   379→  height: 46px;
+   380→  background: var(--ink);
+   381→  border: none;
+   382→  cursor: pointer;
+   383→  display: flex;
+   384→  align-items: center;
+   385→  justify-content: center;
+   386→  color: #fff;
+   387→  transition: background 0.2s;
+   388→  border-radius: 50%;
+   389→}
+   390→.slider-btn:hover { background: var(--green); }
+   391→.slider-btn svg { width: 18px; height: 18px; }
+   392→.slider-btn.prev { left: -23px; }
+   393→.slider-btn.next { right: -23px; }
+   394→
+   395→.slider-dots { display: flex; gap: 8px; justify-content: center; margin-top: 24px; }
+   396→.dot {
+   397→  width: 7px;
+   398→  height: 7px;
+   399→  border-radius: 50%;
+   400→  background: var(--border);
+   401→  cursor: pointer;
+   402→  transition: background 0.2s;
+   403→}
+   404→.dot.active { background: var(--green); }
+   405→
+   406→.view-all-box {
+   407→  display: inline-flex;
+   408→  align-items: center;
+   409→  gap: 8px;
+   410→  font-size: 11.5px;
+   411→  font-weight: 700;
+   412→  letter-spacing: 0.1em;
+   413→  text-transform: uppercase;
+   414→  background: transparent;
+   415→  color: var(--ink);
+   416→  border: 2px solid var(--ink);
+   417→  padding: 13px 32px;
+   418→  border-radius: 4px;
+   419→  cursor: pointer;
+   420→  transition: all 0.2s ease;
+   421→  margin-top: 28px;
+   422→  text-decoration: none;
+   423→}
+   424→.view-all-box:hover { background: var(--ink); color: var(--linen); }
+   425→.centered-action { display: flex; justify-content: center; }
+   426→
+   427→/* ═══════════════════════════════════════════
+   428→   VIDEO SECTION
+   429→═══════════════════════════════════════════ */
+   430→.video-section {
+   431→  padding: 72px 40px;
+   432→  background: var(--slate-dark);
+   433→}
+   434→
+   435→.video-section-heading {
+   436→  font-family: var(--sans);
+   437→  font-size: 34px;
+   438→  font-weight: 700;
+   439→  color: #F0EDE4;
+   440→  text-align: center;
+   441→  margin-bottom: 40px;
+   442→  letter-spacing: -0.01em;
+   443→}
+   444→
+   445→.video-grid {
+   446→  display: grid;
+   447→  grid-template-columns: repeat(3, 1fr);
+   448→  gap: 20px;
+   449→  margin-bottom: 36px;
+   450→}
+   451→
+   452→.video-card {
+   453→  background: var(--white);
+   454→  border: 1px solid var(--border);
+   455→  border-radius: 8px;
+   456→  overflow: hidden;
+   457→  cursor: pointer;
+   458→  transform: translateY(0) scale(1);
+   459→  will-change: transform;
+   460→  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+   461→}
+   462→
+   463→.video-card:hover {
+   464→  border-color: var(--slate);
+   465→  transform: translateY(-8px) scale(1.01);
+   466→  box-shadow: 0 20px 48px rgba(42,52,60,0.28), 0 4px 12px rgba(42,52,60,0.14);
+   467→}
+   468→
+   469→.video-thumb {
+   470→  width: 100%;
+   471→  aspect-ratio: 16/9;
+   472→  background: var(--slate-dark);
+   473→  border-radius: 8px 8px 0 0;
+   474→  display: flex;
+   475→  align-items: center;
+   476→  justify-content: center;
+   477→  position: relative;
+   478→  overflow: hidden;
+   479→}
+   480→
+   481→.video-thumb::after {
+   482→  content: '';
+   483→  position: absolute;
+   484→  inset: 0;
+   485→  background: rgba(42,52,60,0);
+   486→  transition: background 0.25s;
+   487→}
+   488→.video-card:hover .video-thumb::after { background: rgba(42,52,60,0.3); }
+   489→
+   490→.play-icon {
+   491→  width: 48px;
+   492→  height: 48px;
+   493→  border-radius: 50%;
+   494→  background: rgba(255,255,255,0.18);
+   495→  border: 1.5px solid rgba(255,255,255,0.4);
+   496→  display: flex;
+   497→  align-items: center;
+   498→  justify-content: center;
+   499→  position: relative;
+   500→  z-index: 1;
+   501→  transition: background 0.25s, transform 0.25s;
+   502→}
+   503→.video-card:hover .play-icon { background: rgba(255,255,255,0.3); transform: scale(1.08); }
+   504→.play-icon::after {
+   505→  content: '';
+   506→  border-left: 15px solid rgba(255,255,255,0.9);
+   507→  border-top: 9px solid transparent;
+   508→  border-bottom: 9px solid transparent;
+   509→  margin-left: 4px;
+   510→}
+   511→
+   512→.video-source {
+   513→  position: absolute;
+   514→  top: 10px;
+   515→  left: 10px;
+   516→  font-size: 9px;
+   517→  font-weight: 700;
+   518→  letter-spacing: 0.1em;
+   519→  text-transform: uppercase;
+   520→  background: rgba(0,0,0,0.6);
+   521→  color: rgba(255,255,255,0.9);
+   522→  padding: 4px 9px;
+   523→}
+   524→
+   525→.video-body { padding: 16px 18px 18px; }
+   526→.video-title {
+   527→  font-size: 14px;
+   528→  font-weight: 600;
+   529→  color: #000;
+   530→  line-height: 1.45;
+   531→  margin-bottom: 6px;
+   532→}
+   533→
+   534→.video-meta {
+   535→  font-size: 12px;
+   536→  color: #000;
+   537→  font-weight: 500;
+   538→}
+   539→
+   540→.video-cta { display: flex; justify-content: center; }
+   541→.btn-explore-videos {
+   542→  font-size: 12px;
+   543→  font-weight: 700;
+   544→  letter-spacing: 0.1em;
+   545→  text-transform: uppercase;
+   546→  color: var(--ink);
+   547→  background: var(--linen);
+   548→  border: 2px solid var(--linen);
+   549→  padding: 13px 28px;
+   550→  border-radius: 4px;
+   551→  cursor: pointer;
+   552→  transition: all 0.2s;
+   553→  text-decoration: none;
+   554→  display: inline-flex;
+   555→  align-items: center;
+   556→  gap: 8px;
+   557→}
+   558→.btn-explore-videos:hover { background: transparent; color: var(--linen); border-color: var(--linen); }
+   559→
+   560→/* ═══════════════════════════════════════════
+   561→   MISSION SECTION
+   562→═══════════════════════════════════════════ */
+   563→.mission-band {
+   564→  background: var(--linen);
+   565→  padding: 72px 40px;
+   566→  display: grid;
+   567→  grid-template-columns: 1fr 1.5fr;
+   568→  gap: 80px;
+   569→  align-items: start;
+   570→}
+   571→
+   572→.mission-tag {
+   573→  font-size: 32px;
+   574→  font-weight: 700;
+   575→  color: #000;
+   576→  text-align: center;
+   577→  display: block;
+   578→  margin-bottom: 24px;
+   579→  letter-spacing: -0.01em;
+   580→  text-transform: uppercase;
+   581→}
+   582→
+   583→.mission-left h2 {
+   584→  font-size: 22px;
+   585→  font-weight: 400;
+   586→  color: #000;
+   587→  line-height: 1.4;
+   588→  font-style: italic;
+   589→}
+   590→.mission-body {
+   591→  font-size: 14px;
+   592→  font-weight: 300;
+   593→  color: #000;
+   594→  line-height: 1.85;
+   595→}
+   596→.mission-body p + p { margin-top: 16px; }
+   597→
+   598→/* ═══════════════════════════════════════════
+   599→   ABOUT SECTION
+   600→═══════════════════════════════════════════ */
+   601→.about-section {
+   602→  background: rgba(45, 90, 61, 0.97);
+   603→  padding: 56px 40px;
+   604→  display: flex;
+   605→  align-items: center;
+   606→  justify-content: space-between;
+   607→  gap: 40px;
+   608→  flex-wrap: wrap;
+   609→}
+   610→
+   611→.about-section h2 {
+   612→  font-size: 28px;
+   613→  font-weight: 700;
+   614→  color: #fff;
+   615→  letter-spacing: 0.06em;
+   616→  text-transform: uppercase;
+   617→  flex-shrink: 0;
+   618→}
+   619→.about-section p {
+   620→  font-size: 14px;
+   621→  font-weight: 300;
+   622→  color: #fff;
+   623→  max-width: 560px;
+   624→  line-height: 1.75;
+   625→}
+   626→
+   627→/* ═══════════════════════════════════════════
+   628→   DISCLAIMER (used on inner pages)
+   629→═══════════════════════════════════════════ */
+   630→.disclaimer {
+   631→  background: rgba(26, 28, 27, 0.99);
+   632→  padding: 20px 40px;
+   633→  display: flex;
+   634→  align-items: flex-start;
+   635→  gap: 14px;
+   636→}
+   637→.disclaimer-label {
+   638→  font-size: 9.5px;
+   639→  font-weight: 700;
+   640→  letter-spacing: 0.15em;
+   641→  text-transform: uppercase;
+   642→  color: #fff;
+   643→  white-space: nowrap;
+   644→  padding-top: 3px;
+   645→}
+   646→.disclaimer p {
+   647→  font-size: 12px;
+   648→  color: #fff;
+   649→  line-height: 1.65;
+   650→}
+   651→
+   652→/* ═══════════════════════════════════════════
+   653→   FOOTER
+   654→═══════════════════════════════════════════ */
+   655→footer {
+   656→  background: rgba(42, 52, 60, 0.99);
+   657→  padding: 56px 40px 32px;
+   658→}
+   659→
+   660→.footer-grid {
+   661→  display: grid;
+   662→  grid-template-columns: 1fr 1fr 1fr 1fr;
+   663→  gap: 40px;
+   664→  margin-bottom: 48px;
+   665→  padding-bottom: 40px;
+   666→  border-bottom: 1px solid rgba(255,255,255,0.08);
+   667→  align-items: start;
+   668→}
+   669→
+   670→.footer-col h4 {
+   671→  font-size: 10.5px;
+   672→  font-weight: 700;
+   673→  color: #fff;
+   674→  letter-spacing: 0.14em;
+   675→  text-transform: uppercase;
+   676→  margin-bottom: 18px;
+   677→}
+   678→.footer-col a, .footer-col p {
+   679→  font-size: 12.5px;
+   680→  font-weight: 300;
+   681→  color: #fff;
+   682→  text-decoration: none;
+   683→  display: block;
+   684→  width: fit-content;
+   685→  margin-bottom: 9px;
+   686→  line-height: 1.6;
+   687→  transition: opacity 0.2s;
+   688→}
+   689→.footer-col a:hover { opacity: 0.7; }
+   690→
+   691→.footer-col-bold {
+   692→  font-size: 13px !important;
+   693→  font-weight: 700 !important;
+   694→  color: #fff !important;
+   695→  letter-spacing: 0.08em !important;
+   696→  text-transform: uppercase;
+   697→  margin-bottom: 18px;
+   698→}
+   699→
+   700→.donate-methods { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+   701→.donate-pill {
+   702→  font-size: 10px;
+   703→  font-weight: 600;
+   704→  letter-spacing: 0.06em;
+   705→  text-transform: uppercase;
+   706→  padding: 5px 13px;
+   707→  border: 1px solid rgba(232,230,217,0.2);
+   708→  border-radius: 4px;
+   709→  color: rgba(232,230,217,0.55);
+   710→  transition: all 0.2s;
+   711→  cursor: pointer;
+   712→  background: none;
+   713→}
+   714→.donate-pill:hover { border-color: rgba(232,230,217,0.55); color: rgba(232,230,217,0.9); }
+   715→
+   716→.social-links { display: flex; flex-direction: column; gap: 0; }
+   717→.social-btn {
+   718→  font-size: 12.5px;
+   719→  font-weight: 300;
+   720→  color: #fff;
+   721→  text-decoration: none;
+   722→  display: flex !important;
+   723→  flex-direction: row !important;
+   724→  align-items: center;
+   725→  gap: 8px;
+   726→  width: fit-content;
+   727→  margin-bottom: 9px;
+   728→  line-height: 1;
+   729→  transition: opacity 0.2s;
+   730→}
+   731→.social-btn svg { flex-shrink: 0; }
+   732→.social-btn span { white-space: nowrap; }
+   733→.social-btn:hover { opacity: 0.7; }
+   734→
+   735→.footer-newsletter-row {
+   736→  display: flex;
+   737→  align-items: center;
+   738→  justify-content: space-between;
+   739→  gap: 40px;
+   740→  padding-bottom: 36px;
+   741→  border-bottom: 1px solid rgba(255,255,255,0.07);
+   742→  flex-wrap: wrap;
+   743→}
+   744→
+   745→.footer-newsletter {
+   746→  display: flex;
+   747→  flex-direction: column;
+   748→  gap: 12px;
+   749→}
+   750→
+   751→.newsletter-label {
+   752→  font-size: 13px;
+   753→  font-weight: 500;
+   754→  color: #fff;
+   755→  letter-spacing: 0.04em;
+   756→}
+   757→
+   758→.newsletter-thanks {
+   759→  font-size: 13px;
+   760→  color: rgba(255,255,255,0.8);
+   761→  padding: 10px 0;
+   762→}
+   763→
+   764→.newsletter-form {
+   765→  display: flex;
+   766→  gap: 0;
+   767→}
+   768→
+   769→.newsletter-form input {
+   770→  padding: 10px 16px;
+   771→  font-size: 13px;
+   772→  font-family: var(--sans);
+   773→  background: rgba(255,255,255,0.06);
+   774→  border: 1px solid rgba(255,255,255,0.15);
+   775→  border-right: none;
+   776→  color: #fff;
+   777→  width: 280px;
+   778→  outline: none;
+   779→  transition: border-color 0.2s;
+   780→}
+   781→.newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+   782→.newsletter-form input:focus { border-color: rgba(255,255,255,0.35); }
+   783→
+   784→.newsletter-form button {
+   785→  padding: 10px 20px;
+   786→  font-size: 11px;
+   787→  font-weight: 700;
+   788→  letter-spacing: 0.08em;
+   789→  text-transform: uppercase;
+   790→  background: var(--linen);
+   791→  color: var(--ink);
+   792→  border: none;
+   793→  border-radius: 4px;
+   794→  cursor: pointer;
+   795→  transition: background 0.2s;
+   796→}
+   797→.newsletter-form button:hover { background: #fff; }
+   798→
+   799→.footer-logo-block {
+   800→  display: flex;
+   801→  align-items: center;
+   802→  gap: 1px;
+   803→  flex-shrink: 0;
+   804→}
+   805→
+   806→/* ─────────────────────────────────────────
+   807→   INNER PAGES (Books, Academia, etc.)
+   808→───────────────────────────────────────── */
+   809→.page-header {
+   810→  position: relative;
+   811→  padding: 160px 40px 96px;
+   812→  background-color: var(--slate-dark);
+   813→  background-size: cover;
+   814→  background-position: center center;
+   815→  background-repeat: no-repeat;
+   816→  text-align: center;
+   817→  overflow: hidden;
+   818→}
+   819→.page-header::before {
+   820→  content: '';
+   821→  position: absolute;
+   822→  inset: 0;
+   823→  background: rgba(15, 18, 20, 0.72);
+   824→  z-index: 0;
+   825→}
+   826→.page-header > * { position: relative; z-index: 1; }
+   827→.page-header h1 {
+   828→  font-family: var(--sans);
+   829→  font-size: clamp(40px, 5vw, 64px);
+   830→  font-weight: 700;
+   831→  color: #F0EDE4;
+   832→  line-height: 1.05;
+   833→  letter-spacing: -0.01em;
+   834→  margin: 0 auto;
+   835→  text-align: center;
+   836→}
+   837→
+   838→/* Welcome intro paragraph — sits on linen below the header */
+   839→.page-intro {
+   840→  background: var(--linen);
+   841→  padding: 44px 40px 36px;
+   842→  border-bottom: 1px solid var(--border);
+   843→}
+   844→.page-intro-inner {
+   845→}
+   846→.page-intro p {
+   847→  font-size: 15px;
+   848→  color: var(--ink);
+   849→  line-height: 1.85;
+   850→  font-weight: 400;
+   851→}
+   852→.page-intro strong { font-weight: 700; color: var(--ink); }
+   853→
+   854→/* Brand card grid — magazines, newspapers landing pages */
+   855→.brand-grid {
+   856→  display: grid;
+   857→  grid-template-columns: repeat(4, 1fr);
+   858→  gap: 22px;
+   859→  padding: 52px 40px 72px;
+   860→  background: var(--linen);
+   861→  max-width: 1400px;
+   862→  margin: 0 auto;
+   863→}
+   864→.brand-card {
+   865→  background: var(--white);
+   866→  border: 1px solid var(--border);
+   867→  border-radius: 8px;
+   868→  overflow: hidden;
+   869→  cursor: pointer;
+   870→  transform: translateY(0) scale(1);
+   871→  will-change: transform;
+   872→  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+   873→  display: flex;
+   874→  flex-direction: column;
+   875→  text-decoration: none;
+   876→}
+   877→.brand-card:hover {
+   878→  border-color: var(--green);
+   879→  transform: translateY(-8px) scale(1.01);
+   880→  box-shadow: 0 20px 48px rgba(45,90,61,0.22), 0 4px 12px rgba(45,90,61,0.10);
+   881→}
+   882→.brand-cover {
+   883→  width: 100%;
+   884→  aspect-ratio: 4/3;
+   885→  background: var(--slate);
+   886→  display: flex;
+   887→  align-items: center;
+   888→  justify-content: center;
+   889→  position: relative;
+   890→  overflow: hidden;
+   891→}
+   892→.brand-cover img {
+   893→  width: 100%;
+   894→  height: 100%;
+   895→  object-fit: cover;
+   896→  display: block;
+   897→}
+   898→.brand-cover-label {
+   899→  position: relative;
+   900→  color: #F0EDE4;
+   901→  font-size: 22px;
+   902→  font-weight: 700;
+   903→  letter-spacing: 0.06em;
+   904→  text-align: center;
+   905→  padding: 0 20px;
+   906→}
+   907→.brand-body {
+   908→  padding: 16px 18px 20px;
+   909→  display: flex;
+   910→  flex-direction: column;
+   911→  gap: 4px;
+   912→}
+   913→.brand-title {
+   914→  font-size: 15px;
+   915→  font-weight: 700;
+   916→  color: var(--ink);
+   917→  letter-spacing: 0.01em;
+   918→}
+   919→.brand-meta {
+   920→  font-size: 12px;
+   921→  color: var(--ink-muted);
+   922→}
+   923→
+   924→.toolbar {
+   925→  background: var(--white);
+   926→  border-bottom: 1px solid var(--border);
+   927→  padding: 14px 40px;
+   928→  display: flex;
+   929→  gap: 12px;
+   930→  align-items: center;
+   931→  flex-wrap: wrap;
+   932→  position: sticky;
+   933→  top: 64px;
+   934→  z-index: 90;
+   935→}
+   936→.search-box { flex: 1; min-width: 200px; position: relative; }
+   937→.search-box input {
+   938→  width: 100%;
+   939→  padding: 10px 16px 10px 40px;
+   940→  font-size: 13px;
+   941→  font-family: var(--sans);
+   942→  border: 1px solid var(--border);
+   943→  background: var(--linen);
+   944→  color: var(--ink);
+   945→  outline: none;
+   946→  transition: border-color 0.2s;
+   947→}
+   948→.search-box input:focus { border-color: var(--slate); }
+   949→.search-box input::placeholder { color: var(--ink-faint); }
+   950→.search-icon {
+   951→  position: absolute;
+   952→  left: 12px;
+   953→  top: 50%;
+   954→  transform: translateY(-50%);
+   955→  width: 16px;
+   956→  height: 16px;
+   957→  opacity: 0.35;
+   958→  pointer-events: none;
+   959→}
+   960→.filter-select {
+   961→  padding: 10px 14px;
+   962→  font-size: 12px;
+   963→  font-family: var(--sans);
+   964→  font-weight: 500;
+   965→  border: 1px solid var(--border);
+   966→  background: var(--linen);
+   967→  color: var(--ink-muted);
+   968→  cursor: pointer;
+   969→  outline: none;
+   970→}
+   971→.count-strip {
+   972→  background: var(--linen-dark);
+   973→  border-bottom: 1px solid var(--border);
+   974→  padding: 9px 40px;
+   975→  font-size: 11.5px;
+   976→  color: var(--ink-muted);
+   977→}
+   978→.count-strip b { color: var(--ink); }
+   979→
+   980→.books-page-content { padding: 32px 40px 72px; background: var(--linen); }
+   981→.books-list-header {
+   982→  display: flex;
+   983→  align-items: center;
+   984→  gap: 16px;
+   985→  padding: 8px 0 8px;
+   986→  border-bottom: 2px solid var(--ink);
+   987→  margin-bottom: 2px;
+   988→}
+   989→.blh-num  { width: 38px;  flex-shrink: 0; }
+   990→.blh-info { flex: 1; min-width: 0; text-align: center; }
+   991→.blh-cat  { width: 130px; flex-shrink: 0; text-align: center; }
+   992→.blh-lang { width: 68px;  flex-shrink: 0; text-align: center; }
+   993→.blh-year { width: 44px;  flex-shrink: 0; text-align: center; }
+   994→.blh-action { width: 88px; flex-shrink: 0; }
+   995→.books-list-header span {
+   996→  font-size: 10.5px;
+   997→  font-weight: 700;
+   998→  letter-spacing: 0.07em;
+   999→  text-transform: uppercase;
+  1000→  color: var(--ink-muted);
+  1001→}
+  1002→.books-list { display: flex; flex-direction: column; }
+  1003→.book-list-row {
+  1004→  display: flex;
+  1005→  align-items: center;
+  1006→  gap: 16px;
+  1007→  padding: 14px 0;
+  1008→  border-bottom: 1px solid var(--border);
+  1009→  transition: background 0.15s;
+  1010→}
+  1011→.book-list-row:hover {
+  1012→  background: var(--linen-dark);
+  1013→  margin: 0 -40px;
+  1014→  padding-left: 40px;
+  1015→  padding-right: 40px;
+  1016→}
+  1017→.bl-num {
+  1018→  font-size: 13px;
+  1019→  font-weight: 600;
+  1020→  color: var(--ink-faint);
+  1021→  width: 38px;
+  1022→  flex-shrink: 0;
+  1023→  font-variant-numeric: tabular-nums;
+  1024→}
+  1025→.bl-info { flex: 1; min-width: 0; }
+  1026→.bl-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  1027→.bl-author { font-size: 12px; color: var(--ink-muted); }
+  1028→.bl-tag {
+  1029→  font-size: 9.5px;
+  1030→  font-weight: 600;
+  1031→  letter-spacing: 0.08em;
+  1032→  text-transform: uppercase;
+  1033→  padding: 3px 9px;
+  1034→  width: 130px;
+  1035→  flex-shrink: 0;
+  1036→  text-align: center;
+  1037→}
+  1038→.bl-year { font-size: 12px; color: var(--ink-faint); width: 44px; flex-shrink: 0; text-align: center; }
+  1039→.bl-lang { font-size: 11px; color: var(--ink-faint); width: 68px; flex-shrink: 0; text-align: center; }
+  1040→.read-btn {
+  1041→  font-size: 10px;
+  1042→  font-weight: 600;
+  1043→  letter-spacing: 0.1em;
+  1044→  text-transform: uppercase;
+  1045→  padding: 7px 0;
+  1046→  width: 88px;
+  1047→  flex-shrink: 0;
+  1048→  text-align: center;
+  1049→  border: 1px solid var(--border);
+  1050→  border-radius: 4px;
+  1051→  color: var(--ink-muted);
+  1052→  background: transparent;
+  1053→  cursor: pointer;
+  1054→  transition: all 0.18s;
+  1055→  white-space: nowrap;
+  1056→}
+  1057→.read-btn:hover { background: var(--slate-dark); border-color: var(--slate-dark); color: #fff; }
+  1058→
+  1059→.tag-history { background: #E8F0EB; color: #2D5A3D; }
+  1060→.tag-politics { background: #EEF0F8; color: #3B4A8C; }
+  1061→.tag-rights   { background: #FFF0E8; color: #8B4A14; }
+  1062→.tag-culture  { background: #F5EDD8; color: #8B6914; }
+  1063→.tag-memoir   { background: #F5EEF8; color: #6B3A8C; }
+  1064→
+  1065→.pagination {
+  1066→  display: flex;
+  1067→  align-items: center;
+  1068→  justify-content: center;
+  1069→  gap: 6px;
+  1070→  margin-top: 40px;
+  1071→}
+  1072→.pg {
+  1073→  min-width: 36px;
+  1074→  height: 36px;
+  1075→  padding: 0 8px;
+  1076→  display: flex;
+  1077→  align-items: center;
+  1078→  justify-content: center;
+  1079→  font-size: 12px;
+  1080→  font-weight: 500;
+  1081→  border: 1px solid var(--border);
+  1082→  border-radius: 4px;
+  1083→  color: var(--ink-muted);
+  1084→  cursor: pointer;
+  1085→  background: var(--white);
+  1086→  transition: all 0.15s;
+  1087→}
+  1088→.pg:hover { border-color: var(--slate); color: var(--slate); }
+  1089→.pg.active { background: var(--slate-dark); border-color: var(--slate-dark); color: #fff; }
+  1090→
+  1091→/* ─────────────────────────────────────────
+  1092→   VIDEOS — FULL PAGE
+  1093→───────────────────────────────────────── */
+  1094→.video-filter-bar {
+  1095→  background: var(--white);
+  1096→  border-bottom: 1px solid var(--border);
+  1097→  padding: 0 40px;
+  1098→  display: flex;
+  1099→  align-items: stretch;
+  1100→  gap: 0;
+  1101→  position: sticky;
+  1102→  top: 64px;
+  1103→  z-index: 90;
+  1104→}
+  1105→.vfb-cats {
+  1106→  display: flex;
+  1107→  flex: 1;
+  1108→  gap: 0;
+  1109→  overflow-x: auto;
+  1110→  -webkit-overflow-scrolling: touch;
+  1111→}
+  1112→.vfb-cat-btn {
+  1113→  font-size: 12px;
+  1114→  font-weight: 600;
+  1115→  letter-spacing: 0.04em;
+  1116→  padding: 14px 22px;
+  1117→  border: none;
+  1118→  border-bottom: 2px solid transparent;
+  1119→  background: none;
+  1120→  color: var(--ink-muted);
+  1121→  cursor: pointer;
+  1122→  font-family: var(--sans);
+  1123→  white-space: nowrap;
+  1124→  transition: color 0.2s, border-color 0.2s;
+  1125→}
+  1126→.vfb-cat-btn:hover { color: var(--ink); }
+  1127→.vfb-cat-btn.active { color: var(--green); border-bottom-color: var(--green); }
+  1128→.video-filter-bar .filter-select {
+  1129→  border: none;
+  1130→  border-left: 1px solid var(--border);
+  1131→  border-radius: 0;
+  1132→  padding: 14px 16px;
+  1133→  background: var(--white);
+  1134→  font-size: 12px;
+  1135→}
+  1136→
+  1137→.video-page-grid {
+  1138→  display: grid;
+  1139→  grid-template-columns: repeat(3, 1fr);
+  1140→  gap: 24px;
+  1141→  padding: 40px 40px 72px;
+  1142→  background: var(--linen);
+  1143→}
+  1144→
+  1145→.vpc {
+  1146→  background: var(--white);
+  1147→  border: 1px solid var(--border);
+  1148→  border-radius: 8px;
+  1149→  overflow: hidden;
+  1150→  display: flex;
+  1151→  flex-direction: column;
+  1152→  text-decoration: none;
+  1153→  transform: translateY(0);
+  1154→  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  1155→}
+  1156→.vpc:hover {
+  1157→  transform: translateY(-6px);
+  1158→  border-color: var(--slate);
+  1159→  box-shadow: 0 16px 40px rgba(42,52,60,0.16), 0 4px 10px rgba(42,52,60,0.08);
+  1160→}
+  1161→
+  1162→.vpc-thumb {
+  1163→  position: relative;
+  1164→  width: 100%;
+  1165→  aspect-ratio: 16/9;
+  1166→  background: var(--slate-dark);
+  1167→  overflow: hidden;
+  1168→}
+  1169→.vpc-thumb-img {
+  1170→  width: 100%;
+  1171→  height: 100%;
+  1172→  object-fit: cover;
+  1173→  display: block;
+  1174→  transition: transform 0.4s ease;
+  1175→}
+  1176→.vpc:hover .vpc-thumb-img { transform: scale(1.04); }
+  1177→.vpc-thumb-placeholder {
+  1178→  width: 100%;
+  1179→  height: 100%;
+  1180→  display: flex;
+  1181→  align-items: center;
+  1182→  justify-content: center;
+  1183→}
+  1184→.vpc-play-icon {
+  1185→  width: 48px;
+  1186→  height: 48px;
+  1187→  border-radius: 50%;
+  1188→  background: rgba(255,255,255,0.15);
+  1189→  border: 2px solid rgba(255,255,255,0.3);
+  1190→  position: relative;
+  1191→  transition: background 0.2s;
+  1192→}
+  1193→.vpc-play-icon::after {
+  1194→  content: '';
+  1195→  position: absolute;
+  1196→  top: 50%;
+  1197→  left: 53%;
+  1198→  transform: translate(-50%, -50%);
+  1199→  border-style: solid;
+  1200→  border-width: 9px 0 9px 16px;
+  1201→  border-color: transparent transparent transparent rgba(255,255,255,0.85);
+  1202→}
+  1203→.vpc:hover .vpc-play-icon { background: rgba(255,255,255,0.25); }
+  1204→.vpc-duration {
+  1205→  position: absolute;
+  1206→  bottom: 8px;
+  1207→  right: 10px;
+  1208→  font-size: 10px;
+  1209→  font-weight: 600;
+  1210→  letter-spacing: 0.06em;
+  1211→  background: rgba(15,18,16,0.75);
+  1212→  color: #fff;
+  1213→  padding: 2px 7px;
+  1214→  border-radius: 3px;
+  1215→}
+  1216→
+  1217→.vpc-body {
+  1218→  padding: 16px 18px 18px;
+  1219→  display: flex;
+  1220→  flex-direction: column;
+  1221→  gap: 6px;
+  1222→  flex: 1;
+  1223→}
+  1224→.vpc-meta-row {
+  1225→  display: flex;
+  1226→  align-items: center;
+  1227→  justify-content: space-between;
+  1228→  gap: 8px;
+  1229→}
+  1230→.vpc-cat-tag {
+  1231→  font-size: 9px;
+  1232→  font-weight: 700;
+  1233→  letter-spacing: 0.1em;
+  1234→  text-transform: uppercase;
+  1235→  padding: 3px 8px;
+  1236→  border-radius: 3px;
+  1237→}
+  1238→.vpc-cat-documentary { background: #E8F0EB; color: #2D5A3D; }
+  1239→.vpc-cat-film        { background: #EEF0F8; color: #3B4A8C; }
+  1240→.vpc-cat-news        { background: #FFF0E8; color: #8B4A14; }
+  1241→.vpc-year {
+  1242→  font-size: 11px;
+  1243→  color: var(--ink-faint);
+  1244→}
+  1245→.vpc-title {
+  1246→  font-size: 14px;
+  1247→  font-weight: 600;
+  1248→  color: var(--ink);
+  1249→  line-height: 1.45;
+  1250→}
+  1251→.vpc-source {
+  1252→  font-size: 12px;
+  1253→  color: var(--ink-muted);
+  1254→}
+  1255→
+  1256→/* ─────────────────────────────────────────
+  1257→   DONATE PAGE
+  1258→───────────────────────────────────────── */
+  1259→.donate-page {
+  1260→  display: grid;
+  1261→  grid-template-columns: 280px 1fr 300px;
+  1262→  gap: 0;
+  1263→  min-height: 80vh;
+  1264→  background: var(--linen);
+  1265→  align-items: start;
+  1266→  padding: 48px 40px 80px;
+  1267→  max-width: 1400px;
+  1268→  margin: 0 auto;
+  1269→  gap: 28px;
+  1270→}
+  1271→
+  1272→/* Left info panel */
+  1273→.donate-info-panel {
+  1274→  background: var(--white);
+  1275→  border: 1px solid var(--border);
+  1276→  border-radius: 8px;
+  1277→  padding: 32px 26px;
+  1278→  display: flex;
+  1279→  flex-direction: column;
+  1280→  gap: 16px;
+  1281→  position: sticky;
+  1282→  top: 88px;
+  1283→}
+  1284→.dip-eyebrow {
+  1285→  font-size: 10px;
+  1286→  font-weight: 700;
+  1287→  letter-spacing: 0.14em;
+  1288→  text-transform: uppercase;
+  1289→  color: var(--green);
+  1290→}
+  1291→.dip-heading {
+  1292→  font-size: 20px;
+  1293→  font-weight: 700;
+  1294→  color: var(--ink);
+  1295→  line-height: 1.3;
+  1296→}
+  1297→.dip-body {
+  1298→  font-size: 13.5px;
+  1299→  color: var(--ink-muted);
+  1300→  line-height: 1.8;
+  1301→}
+  1302→.dip-list {
+  1303→  list-style: none;
+  1304→  padding: 0;
+  1305→  display: flex;
+  1306→  flex-direction: column;
+  1307→  gap: 10px;
+  1308→}
+  1309→.dip-list li {
+  1310→  font-size: 13px;
+  1311→  color: var(--ink);
+  1312→  padding-left: 18px;
+  1313→  position: relative;
+  1314→  line-height: 1.55;
+  1315→}
+  1316→.dip-list li::before {
+  1317→  content: '✓';
+  1318→  position: absolute;
+  1319→  left: 0;
+  1320→  color: var(--green);
+  1321→  font-weight: 700;
+  1322→  font-size: 11px;
+  1323→}
+  1324→.dip-note {
+  1325→  font-size: 11px;
+  1326→  color: var(--ink-faint);
+  1327→  line-height: 1.65;
+  1328→  border-top: 1px solid var(--border);
+  1329→  padding-top: 14px;
+  1330→  margin-top: 4px;
+  1331→}
+  1332→
+  1333→.dip-uses {
+  1334→  display: flex;
+  1335→  flex-direction: column;
+  1336→  gap: 16px;
+  1337→  margin: 20px 0 4px;
+  1338→}
+  1339→.dip-use-item {
+  1340→  display: flex;
+  1341→  gap: 12px;
+  1342→  align-items: flex-start;
+  1343→}
+  1344→.dip-use-icon {
+  1345→  font-size: 20px;
+  1346→  line-height: 1;
+  1347→  flex-shrink: 0;
+  1348→  margin-top: 2px;
+  1349→}
+  1350→.dip-use-title {
+  1351→  font-size: 13px;
+  1352→  font-weight: 700;
+  1353→  color: var(--ink);
+  1354→  margin-bottom: 2px;
+  1355→}
+  1356→.dip-use-desc {
+  1357→  font-size: 12px;
+  1358→  color: var(--ink-muted);
+  1359→  line-height: 1.6;
+  1360→}
+  1361→
+  1362→/* Centre: form panel */
+  1363→.donate-form-panel {
+  1364→  background: var(--white);
+  1365→  border: 1px solid var(--border);
+  1366→  border-radius: 8px;
+  1367→  overflow: hidden;
+  1368→  display: flex;
+  1369→}
+  1370→
+  1371→/* Method sidebar (left strip of form panel) */
+  1372→.donate-method-sidebar {
+  1373→  width: 120px;
+  1374→  flex-shrink: 0;
+  1375→  border-right: 1px solid var(--border);
+  1376→  padding: 24px 0;
+  1377→  display: flex;
+  1378→  flex-direction: column;
+  1379→  gap: 4px;
+  1380→}
+  1381→.dms-btn {
+  1382→  width: 100%;
+  1383→  display: flex;
+  1384→  flex-direction: column;
+  1385→  align-items: center;
+  1386→  gap: 6px;
+  1387→  padding: 14px 12px;
+  1388→  background: none;
+  1389→  border: none;
+  1390→  border-left: 3px solid transparent;
+  1391→  cursor: pointer;
+  1392→  font-family: var(--sans);
+  1393→  font-size: 11px;
+  1394→  font-weight: 600;
+  1395→  color: var(--ink-muted);
+  1396→  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  1397→  text-align: center;
+  1398→}
+  1399→.dms-btn:hover { background: var(--linen); color: var(--ink); }
+  1400→.dms-btn.active {
+  1401→  background: var(--linen);
+  1402→  border-left-color: var(--green);
+  1403→  color: var(--green);
+  1404→}
+  1405→.dms-icon {
+  1406→  font-size: 18px;
+  1407→  display: block;
+  1408→}
+  1409→.dms-icon-pp {
+  1410→  font-size: 11px;
+  1411→  font-weight: 900;
+  1412→  background: #003087;
+  1413→  color: #fff;
+  1414→  width: 26px;
+  1415→  height: 26px;
+  1416→  border-radius: 50%;
+  1417→  display: flex;
+  1418→  align-items: center;
+  1419→  justify-content: center;
+  1420→}
+  1421→.dms-icon-stripe {
+  1422→  font-size: 13px;
+  1423→  font-weight: 900;
+  1424→  background: #635BFF;
+  1425→  color: #fff;
+  1426→  width: 26px;
+  1427→  height: 26px;
+  1428→  border-radius: 50%;
+  1429→  display: flex;
+  1430→  align-items: center;
+  1431→  justify-content: center;
+  1432→}
+  1433→
+  1434→/* Form content area */
+  1435→.donate-form-area {
+  1436→  flex: 1;
+  1437→  padding: 32px 36px;
+  1438→}
+  1439→
+  1440→.dfa-label {
+  1441→  font-size: 11px;
+  1442→  font-weight: 700;
+  1443→  letter-spacing: 0.1em;
+  1444→  text-transform: uppercase;
+  1445→  color: var(--ink-muted);
+  1446→  margin-bottom: 10px;
+  1447→}
+  1448→
+  1449→.dfa-freq-row {
+  1450→  display: flex;
+  1451→  gap: 8px;
+  1452→}
+  1453→.dfa-freq-btn {
+  1454→  flex: 1;
+  1455→  padding: 10px 0;
+  1456→  font-size: 13px;
+  1457→  font-weight: 600;
+  1458→  font-family: var(--sans);
+  1459→  background: var(--linen);
+  1460→  border: 1.5px solid var(--border);
+  1461→  border-radius: 6px;
+  1462→  color: var(--ink-muted);
+  1463→  cursor: pointer;
+  1464→  transition: all 0.18s;
+  1465→}
+  1466→.dfa-freq-btn:hover { border-color: var(--green); color: var(--green); }
+  1467→.dfa-freq-btn.active {
+  1468→  background: var(--green);
+  1469→  border-color: var(--green);
+  1470→  color: #fff;
+  1471→}
+  1472→
+  1473→.dfa-freq-note {
+  1474→  font-size: 12px;
+  1475→  color: var(--ink-muted);
+  1476→  line-height: 1.6;
+  1477→  margin-top: 10px;
+  1478→}
+  1479→
+  1480→.dfa-amount-row {
+  1481→  display: flex;
+  1482→  align-items: center;
+  1483→  border: 1.5px solid var(--border);
+  1484→  border-radius: 6px;
+  1485→  overflow: hidden;
+  1486→  background: var(--white);
+  1487→  transition: border-color 0.2s;
+  1488→}
+  1489→.dfa-amount-row:focus-within { border-color: var(--slate); }
+  1490→.dfa-currency {
+  1491→  padding: 0 14px;
+  1492→  font-size: 16px;
+  1493→  font-weight: 500;
+  1494→  color: var(--ink-muted);
+  1495→  background: var(--linen);
+  1496→  border-right: 1px solid var(--border);
+  1497→  height: 48px;
+  1498→  display: flex;
+  1499→  align-items: center;
+  1500→}
+  1501→.dfa-amount-input {
+  1502→  flex: 1;
+  1503→  border: none;
+  1504→  outline: none;
+  1505→  padding: 0 14px;
+  1506→  font-size: 22px;
+  1507→  font-weight: 600;
+  1508→  font-family: var(--sans);
+  1509→  color: var(--ink);
+  1510→  background: transparent;
+  1511→  height: 48px;
+  1512→}
+  1513→.dfa-amount-input::-webkit-inner-spin-button,
+  1514→.dfa-amount-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+  1515→.dfa-currency-code {
+  1516→  padding: 0 14px;
+  1517→  font-size: 12px;
+  1518→  font-weight: 700;
+  1519→  letter-spacing: 0.06em;
+  1520→  color: var(--ink-faint);
+  1521→  background: var(--linen);
+  1522→  border-left: 1px solid var(--border);
+  1523→  height: 48px;
+  1524→  display: flex;
+  1525→  align-items: center;
+  1526→}
+  1527→
+  1528→.dfa-preset-row {
+  1529→  display: flex;
+  1530→  gap: 8px;
+  1531→  margin-top: 12px;
+  1532→}
+  1533→.dfa-preset-btn {
+  1534→  padding: 7px 16px;
+  1535→  font-size: 12px;
+  1536→  font-weight: 600;
+  1537→  font-family: var(--sans);
+  1538→  border: 1.5px solid var(--border);
+  1539→  border-radius: 20px;
+  1540→  background: transparent;
+  1541→  color: var(--ink-muted);
+  1542→  cursor: pointer;
+  1543→  transition: all 0.18s;
+  1544→}
+  1545→.dfa-preset-btn:hover {
+  1546→  border-color: var(--green);
+  1547→  color: var(--green);
+  1548→  background: rgba(45,90,61,0.06);
+  1549→}
+  1550→
+  1551→.dfa-check-row {
+  1552→  display: flex;
+  1553→  align-items: center;
+  1554→  gap: 10px;
+  1555→  margin-top: 20px;
+  1556→  cursor: pointer;
+  1557→  font-size: 13px;
+  1558→  color: var(--ink-muted);
+  1559→}
+  1560→.dfa-check-row input[type="checkbox"] {
+  1561→  width: 16px;
+  1562→  height: 16px;
+  1563→  cursor: pointer;
+  1564→  accent-color: var(--green);
+  1565→}
+  1566→
+  1567→.dfa-note-input {
+  1568→  width: 100%;
+  1569→  margin-top: 10px;
+  1570→  padding: 12px 14px;
+  1571→  font-size: 13px;
+  1572→  font-family: var(--sans);
+  1573→  border: 1.5px solid var(--border);
+  1574→  border-radius: 6px;
+  1575→  background: var(--linen);
+  1576→  color: var(--ink);
+  1577→  resize: vertical;
+  1578→  outline: none;
+  1579→  transition: border-color 0.2s;
+  1580→}
+  1581→.dfa-note-input:focus { border-color: var(--slate); }
+  1582→
+  1583→.donate-cta-btn {
+  1584→  width: 100%;
+  1585→  margin-top: 24px;
+  1586→  padding: 16px 0;
+  1587→  font-size: 14px;
+  1588→  font-weight: 700;
+  1589→  letter-spacing: 0.06em;
+  1590→  font-family: var(--sans);
+  1591→  background: var(--green);
+  1592→  color: #fff;
+  1593→  border: none;
+  1594→  border-radius: 8px;
+  1595→  cursor: pointer;
+  1596→  transition: background 0.2s, opacity 0.2s;
+  1597→}
+  1598→.donate-cta-btn:hover:not(:disabled) { background: var(--green-l); }
+  1599→.donate-cta-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  1600→
+  1601→.donate-success {
+  1602→  text-align: center;
+  1603→  padding: 24px 0;
+  1604→  display: flex;
+  1605→  flex-direction: column;
+  1606→  align-items: center;
+  1607→  gap: 12px;
+  1608→}
+  1609→.donate-success-icon {
+  1610→  width: 56px;
+  1611→  height: 56px;
+  1612→  border-radius: 50%;
+  1613→  background: var(--green);
+  1614→  color: #fff;
+  1615→  font-size: 24px;
+  1616→  font-weight: 700;
+  1617→  display: flex;
+  1618→  align-items: center;
+  1619→  justify-content: center;
+  1620→}
+  1621→.donate-success h3 {
+  1622→  font-size: 20px;
+  1623→  font-weight: 700;
+  1624→  color: var(--ink);
+  1625→}
+  1626→.donate-success p {
+  1627→  font-size: 13px;
+  1628→  color: var(--ink-muted);
+  1629→  line-height: 1.7;
+  1630→  max-width: 360px;
+  1631→}
+  1632→
+  1633→/* Right: FAQ panel */
+  1634→.donate-faq-panel {
+  1635→  background: var(--white);
+  1636→  border: 1px solid var(--border);
+  1637→  border-radius: 8px;
+  1638→  overflow: hidden;
+  1639→  position: sticky;
+  1640→  top: 88px;
+  1641→}
+  1642→.dfp-heading {
+  1643→  font-size: 10px;
+  1644→  font-weight: 700;
+  1645→  letter-spacing: 0.14em;
+  1646→  text-transform: uppercase;
+  1647→  color: var(--ink-muted);
+  1648→  padding: 20px 22px 16px;
+  1649→  border-bottom: 1px solid var(--border);
+  1650→}
+  1651→.dfp-item { border-bottom: 1px solid var(--border); }
+  1652→.dfp-item:last-child { border-bottom: none; }
+  1653→.dfp-q {
+  1654→  width: 100%;
+  1655→  display: flex;
+  1656→  align-items: center;
+  1657→  justify-content: space-between;
+  1658→  gap: 12px;
+  1659→  padding: 16px 22px;
+  1660→  background: none;
+  1661→  border: none;
+  1662→  cursor: pointer;
+  1663→  font-family: var(--sans);
+  1664→  font-size: 13px;
+  1665→  font-weight: 600;
+  1666→  color: var(--ink);
+  1667→  text-align: left;
+  1668→  transition: background 0.15s;
+  1669→}
+  1670→.dfp-q:hover { background: var(--linen); }
+  1671→.dfp-q.open { color: var(--green); }
+  1672→.dfp-chevron {
+  1673→  font-size: 18px;
+  1674→  font-weight: 300;
+  1675→  color: var(--ink-faint);
+  1676→  flex-shrink: 0;
+  1677→  line-height: 1;
+  1678→}
+  1679→.dfp-a {
+  1680→  padding: 0 22px 18px;
+  1681→  font-size: 12.5px;
+  1682→  color: var(--ink-muted);
+  1683→  line-height: 1.8;
+  1684→}
+  1685→
+  1686→/* ─────────────────────────────────────────
+  1687→   MAGAZINE ISSUE CARDS
+  1688→───────────────────────────────────────── */
+  1689→.issue-year-tabs {
+  1690→  background: var(--white);
+  1691→  border-bottom: 1px solid var(--border);
+  1692→  padding: 0 40px;
+  1693→  display: flex;
+  1694→  gap: 0;
+  1695→  overflow-x: auto;
+  1696→  -webkit-overflow-scrolling: touch;
+  1697→}
+  1698→.issue-year-tab {
+  1699→  font-size: 12px;
+  1700→  font-weight: 600;
+  1701→  letter-spacing: 0.04em;
+  1702→  padding: 14px 20px;
+  1703→  border: none;
+  1704→  border-bottom: 2px solid transparent;
+  1705→  background: none;
+  1706→  color: var(--ink-muted);
+  1707→  cursor: pointer;
+  1708→  font-family: var(--sans);
+  1709→  white-space: nowrap;
+  1710→  transition: color 0.2s, border-color 0.2s;
+  1711→}
+  1712→.issue-year-tab:hover { color: var(--ink); }
+  1713→.issue-year-tab.active { color: var(--green); border-bottom-color: var(--green); }
+  1714→
+  1715→.issue-card-grid {
+  1716→  display: grid;
+  1717→  grid-template-columns: repeat(4, 1fr);
+  1718→  gap: 20px;
+  1719→  padding: 40px 40px 72px;
+  1720→  background: var(--linen);
+  1721→}
+  1722→
+  1723→.issue-card {
+  1724→  background: var(--white);
+  1725→  border: 1px solid var(--border);
+  1726→  border-radius: 8px;
+  1727→  overflow: hidden;
+  1728→  display: flex;
+  1729→  flex-direction: column;
+  1730→  text-decoration: none;
+  1731→  transform: translateY(0);
+  1732→  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  1733→}
+  1734→.issue-card:hover {
+  1735→  transform: translateY(-6px);
+  1736→  border-color: var(--green);
+  1737→  box-shadow: 0 16px 40px rgba(45,90,61,0.18), 0 4px 10px rgba(45,90,61,0.08);
+  1738→}
+  1739→
+  1740→.issue-card-cover {
+  1741→  background: var(--slate-dark);
+  1742→  padding: 24px 18px 18px;
+  1743→  display: flex;
+  1744→  flex-direction: column;
+  1745→  gap: 6px;
+  1746→  min-height: 110px;
+  1747→}
+  1748→.issue-card-img {
+  1749→  position: absolute;
+  1750→  inset: 0;
+  1751→  width: 100%;
+  1752→  height: 100%;
+  1753→  object-fit: cover;
+  1754→  display: block;
+  1755→}
+  1756→.issue-card-cover:has(.issue-card-img) {
+  1757→  padding: 0;
+  1758→  position: relative;
+  1759→  overflow: hidden;
+  1760→  aspect-ratio: 3/4;
+  1761→}
+  1762→.issue-card-num {
+  1763→  font-size: 26px;
+  1764→  font-weight: 700;
+  1765→  color: #F0EDE4;
+  1766→  line-height: 1;
+  1767→  letter-spacing: -0.01em;
+  1768→}
+  1769→.issue-card-label {
+  1770→  font-size: 10px;
+  1771→  font-weight: 500;
+  1772→  letter-spacing: 0.06em;
+  1773→  text-transform: uppercase;
+  1774→  color: rgba(240,237,228,0.5);
+  1775→}
+  1776→
+  1777→.issue-card-body {
+  1778→  padding: 14px 16px 0;
+  1779→  display: flex;
+  1780→  flex-direction: column;
+  1781→  gap: 4px;
+  1782→  flex: 1;
+  1783→}
+  1784→.issue-card-pages {
+  1785→  font-size: 12px;
+  1786→  color: var(--ink-muted);
+  1787→}
+  1788→.issue-card-read {
+  1789→  display: block;
+  1790→  margin: 12px -16px 0;
+  1791→  padding: 10px 16px 12px;
+  1792→  font-size: 10px;
+  1793→  font-weight: 700;
+  1794→  letter-spacing: 0.1em;
+  1795→  text-transform: uppercase;
+  1796→  color: var(--green);
+  1797→  border-top: 1px solid var(--border);
+  1798→  transition: background 0.18s, color 0.18s;
+  1799→}
+  1800→.issue-card:hover .issue-card-read {
+  1801→  background: var(--green);
+  1802→  color: #fff;
+  1803→}
+  1804→
+  1805→/* ─────────────────────────────────────────
+  1806→   NEWSPAPER YEAR DRILL-DOWN
+  1807→───────────────────────────────────────── */
+  1808→.year-card-grid {
+  1809→  display: grid;
+  1810→  grid-template-columns: repeat(3, 1fr);
+  1811→  gap: 22px;
+  1812→  padding: 52px 40px 72px;
+  1813→  background: var(--linen);
+  1814→  max-width: 1100px;
+  1815→  margin: 0 auto;
+  1816→}
+  1817→
+  1818→.year-card {
+  1819→  background: var(--white);
+  1820→  border: 1px solid var(--border);
+  1821→  border-radius: 8px;
+  1822→  padding: 36px 28px 28px;
+  1823→  cursor: pointer;
+  1824→  display: flex;
+  1825→  flex-direction: column;
+  1826→  align-items: flex-start;
+  1827→  gap: 8px;
+  1828→  transform: translateY(0);
+  1829→  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  1830→}
+  1831→.year-card:hover {
+  1832→  transform: translateY(-6px);
+  1833→  border-color: var(--green);
+  1834→  box-shadow: 0 16px 40px rgba(45,90,61,0.18), 0 4px 10px rgba(45,90,61,0.08);
+  1835→}
+  1836→.year-card-num {
+  1837→  font-size: 56px;
+  1838→  font-weight: 700;
+  1839→  color: var(--ink);
+  1840→  line-height: 1;
+  1841→  letter-spacing: -0.03em;
+  1842→}
+  1843→.year-card-count {
+  1844→  font-size: 13px;
+  1845→  color: var(--ink-muted);
+  1846→}
+  1847→.year-card-cta {
+  1848→  margin-top: 20px;
+  1849→  font-size: 11px;
+  1850→  font-weight: 700;
+  1851→  letter-spacing: 0.08em;
+  1852→  text-transform: uppercase;
+  1853→  color: var(--green);
+  1854→}
+  1855→
+  1856→.issue-drill-header {
+  1857→  background: var(--white);
+  1858→  border-bottom: 1px solid var(--border);
+  1859→  padding: 14px 40px;
+  1860→  display: flex;
+  1861→  align-items: center;
+  1862→  gap: 20px;
+  1863→  position: sticky;
+  1864→  top: 64px;
+  1865→  z-index: 90;
+  1866→}
+  1867→.back-link {
+  1868→  background: none;
+  1869→  border: none;
+  1870→  font-size: 12px;
+  1871→  font-weight: 600;
+  1872→  font-family: var(--sans);
+  1873→  color: var(--green);
+  1874→  cursor: pointer;
+  1875→  padding: 0;
+  1876→  white-space: nowrap;
+  1877→  transition: opacity 0.2s;
+  1878→}
+  1879→.back-link:hover { opacity: 0.7; }
+  1880→.issue-drill-label {
+  1881→  font-size: 12px;
+  1882→  color: var(--ink-muted);
+  1883→}
+  1884→.issue-drill-label b { color: var(--ink); }
+  1885→
+  1886→/* ─────────────────────────────────────────
+  1887→   PLACEHOLDER PAGES — "coming soon" shell
+  1888→───────────────────────────────────────── */
+  1889→.coming-soon {
+  1890→  padding: 120px 40px;
+  1891→  text-align: center;
+  1892→  background: var(--linen);
+  1893→  min-height: 60vh;
+  1894→  display: flex;
+  1895→  flex-direction: column;
+  1896→  align-items: center;
+  1897→  justify-content: center;
+  1898→}
+  1899→.coming-soon h1 {
+  1900→  font-size: 42px;
+  1901→  font-weight: 700;
+  1902→  color: var(--ink);
+  1903→  margin-bottom: 12px;
+  1904→}
+  1905→.coming-soon p {
+  1906→  font-size: 15px;
+  1907→  color: var(--ink-muted);
+  1908→  max-width: 520px;
+  1909→  line-height: 1.75;
+  1910→}
+  1911→
+  1912→/* ─────────────────────────────────────────
+  1913→   RESPONSIVE
+  1914→───────────────────────────────────────── */
+  1915→@media (max-width: 1100px) {
+  1916→  .donate-page { grid-template-columns: 1fr 1fr; }
+  1917→  .donate-faq-panel { grid-column: 1 / -1; position: static; }
+  1918→}
+  1919→
+  1920→@media (max-width: 900px) {
+  1921→  nav { padding: 0 20px; }
+  1922→  .nav-links a { padding: 0 9px; font-size: 11px; }
+  1923→  .hero, .books-section, .video-section, .mission-band, .about-section { padding-left: 20px; padding-right: 20px; }
+  1924→  .mission-band { grid-template-columns: 1fr; gap: 32px; }
+  1925→  .video-grid { grid-template-columns: 1fr 1fr; }
+  1926→  .book-card-slide { flex: 0 0 calc(50% - 10px); }
+  1927→  .footer-grid { grid-template-columns: 1fr 1fr; }
+  1928→  .books-page-content { padding-left: 20px; padding-right: 20px; }
+  1929→  .toolbar { padding: 12px 20px; }
+  1930→  .brand-grid { grid-template-columns: 1fr 1fr; padding-left: 20px; padding-right: 20px; }
+  1931→  .page-header { padding: 120px 20px 64px; }
+  1932→  .page-intro { padding-left: 20px; padding-right: 20px; }
+  1933→  .issue-card-grid { grid-template-columns: 1fr 1fr; padding: 28px 20px 52px; }
+  1934→  .issue-year-tabs { padding: 0 20px; }
+  1935→  .year-card-grid { grid-template-columns: 1fr 1fr; padding: 32px 20px 52px; }
+  1936→  .issue-drill-header { padding: 12px 20px; }
+  1937→  .video-filter-bar { padding: 0 20px; }
+  1938→  .video-page-grid { grid-template-columns: 1fr 1fr; padding: 28px 20px 52px; }
+  1939→  .donate-page { grid-template-columns: 1fr; padding: 28px 20px 52px; }
+  1940→  .donate-form-panel { flex-direction: column; }
+  1941→  .donate-method-sidebar { width: 100%; flex-direction: row; border-right: none; border-bottom: 1px solid var(--border); padding: 12px 16px; }
+  1942→  .dms-btn { flex-direction: row; gap: 10px; padding: 10px 14px; border-left: none; border-bottom: 3px solid transparent; }
+  1943→  .dms-btn.active { border-left-color: transparent; border-bottom-color: var(--green); }
+  1944→}
+  1945→
+  1946→@media (max-width: 540px) {
+  1947→  .issue-card-grid { grid-template-columns: 1fr; padding: 20px 20px 40px; }
+  1948→  .year-card-grid { grid-template-columns: 1fr; padding: 20px 20px 40px; }
+  1949→  .year-card-num { font-size: 42px; }
+  1950→  .video-page-grid { grid-template-columns: 1fr; }
+  1951→  .dfa-freq-row { flex-direction: column; }
+  1952→}
+  1953→
