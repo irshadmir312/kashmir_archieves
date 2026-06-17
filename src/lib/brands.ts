@@ -39,9 +39,18 @@ export function getBrand(list: Brand[], slug: string): Brand | undefined {
 }
 
 // Deterministic synthetic issue list so each brand renders consistently
+export type GeneratedIssue = {
+  num: number;
+  title: string;
+  date: string;
+  year: number;
+  pages: number;
+  pdfHref: string;
+};
+
 export function generateIssues(brand: Brand, cadence: 'weekly' | 'monthly' | 'daily' = 'monthly') {
   const count = cadence === 'daily' ? 2000 : cadence === 'weekly' ? 300 : 60;
-  const issues = [];
+  const issues: GeneratedIssue[] = [];
   const start = new Date(2019, 0, 1);
   const stepDays = cadence === 'daily' ? 1 : cadence === 'weekly' ? 7 : 30;
   for (let i = 0; i < count; i++) {

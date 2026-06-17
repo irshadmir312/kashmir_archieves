@@ -78,3 +78,25 @@ Stage Summary:
 - Lint passes with 0 errors, 0 warnings
 - Vercel-ready: just push to GitHub and import to Vercel
 - Dev server running on port 3000, all routes verified
+
+---
+Task ID: 21
+Agent: main
+Task: Fix Vercel deployment build errors
+
+Work Log:
+- Identified 3 issues causing Vercel build failure:
+  1. examples/websocket/frontend.tsx imported socket.io-client (not installed) — TypeScript type-checked it
+  2. package.json build script had `cp -r .next/standalone/...` commands that fail (output:standalone was removed)
+  3. src/lib/brands.ts had `const issues = []` which TypeScript inferred as `never[]`
+- Deleted examples/ folder entirely (scaffold leftover, not part of Kashmir Archive)
+- Updated package.json: build script → `next build`, start script → `next start`
+- Updated tsconfig.json exclude to include examples, mini-services, download, skills, .next, out, build
+- Fixed brands.ts: added GeneratedIssue type and typed the issues array
+- Verified production build passes: all 30 static pages generated successfully
+- Verified lint passes with 0 errors
+
+Stage Summary:
+- `bun run build` now completes successfully (the exact command Vercel runs)
+- All 30 routes prerendered as static content (12 magazine + 6 newspaper slug pages included)
+- Project is now fully Vercel-ready
